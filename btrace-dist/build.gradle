@@ -1,0 +1,709 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+    id 'signing'
+    alias(libs.plugins.shadow)
+    alias(libs.plugins.ospackage)
+    alias(libs.plugins.sdkman.vendors)
+}
+
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import org.gradle.internal.os.OperatingSystem
+
+repositories {
+    mavenCentral()
+}
+
+def distBase = "${project.buildDir}/resources/main"
+def distTarget = "${distBase}/v${project.version}"
+def libsDir = new File("${distTarget}/libs")
+
+def includes = [:]
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(8))
+    }
+}
+
+includes['agent'] = {
+    if (it.directory) {
+        return true
+    }
+    if (it.path.endsWith('.jar')) {
+        return true
+    }
+    return it.path.startsWith('org/jctools/') ||
+            it.path.startsWith('org/openjdk/btrace/agent/') ||
+            it.path.startsWith('org/openjdk/btrace/instr/') ||
+            // include the messages resource bundle and class in the agent jar (bootstrap can't load resources)
+            it.path == 'org/openjdk/btrace/core/Messages.class' ||
+            it.path == 'org/openjdk/btrace/core/messages.properties'
+}
+
+includes['boot'] = {
+    if (it.directory) {
+        return true
+    }
+    if (it.path.endsWith('.jar')) {
+        return true
+    }
+    if (it.path.startsWith('org/openjdk/btrace/core/')) {
+        if (it.path == 'org/openjdk/btrace/core/Messages.class' || it.path == 'org/openjdk/btrace/core/messages.properties') {
+            // messages resource bundle&class are hoisted to agent and client jars
+            return false
+        }
+        return true
+    }
+    if (it.path.startsWith('org/objectweb/asm/')) {
+        if (it.path.startsWith('org/objectweb/asm/commons/') ||
+                it.path.startsWith('org/objectweb/asm/util/') ||
+                it.path.startsWith('org/objectweb/asm/xml/')) {
+            return false
+        }
+        return true
+    }
+    if (it.path.startsWith('META-INF/services')) {
+        return !it.path.contains('com.sun.') && !it.path.contains('javax.annotation.')
+    }
+    return it.path.startsWith("org/slf4j/") || it.path.startsWith('org/openjdk/btrace/runtime/') ||
+            it.path.startsWith('org/openjdk/btrace/extension/') ||
+            it.path.startsWith('org/jctools/')
+            // Extensions are loaded from extensions/ directory
+}
+
+includes['client'] = {
+    if (it.directory) {
+        return true
+    }
+    if (it.path.endsWith('.jar')) {
+        return true
+    }
+    if (it.path.startsWith('org/openjdk/btrace')) {
+        return !it.path.startsWith('org/openjdk/btrace/agent')
+    }
+    if (it.path.startsWith('com/googlecode/lanterna/')) {
+        return true
+    }
+    if (it.path.startsWith('META-INF/services')) {
+        return !it.path.contains('com.sun.') && !it.path.contains('javax.annotation.')
+    }
+    return it.path.startsWith("org/slf4j") ||
+            it.path.startsWith('org/objectweb/asm') ||
+            it.path.startsWith('org/jctools')
+}
+
+
+configurations {
+    artifact.extendsFrom implementation
+}
+
+dependencies {
+    implementation project(':btrace-agent')
+    implementation project(':btrace-client')
+    implementation project(':btrace-compiler')
+    // Metrics extension excluded unless present; extensions copied dynamically
+    implementation project(':btrace-ext-cli')
+}
+
+jar {
+    onlyIf { false }
+}
+
+sourcesJar {
+    onlyIf { false }
+}
+
+sourceSets {
+    main {
+        output.resourcesDir = file("${distTarget}")
+    }
+}
+artifacts {
+    archives file("${distTarget}/libs/btrace-agent.jar")
+}
+
+task agentJar(type: ShadowJar) {
+    group 'Build'
+    archiveBaseName.set('btrace-agent')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    destinationDirectory = libsDir
+
+    manifest {
+        attributes(
+                "Premain-Class": "org.openjdk.btrace.agent.Main",
+                "Agent-Class": "org.openjdk.btrace.agent.Main",
+                "Can-Redefine-Classes": true,
+                "Can-Retransform-Classes": true,
+                "Boot-Class-Path": "btrace-boot.jar"
+        )
+    }
+
+    include includes['agent']
+
+    configurations = [project.configurations.artifact]
+    relocate 'org.jctools', 'org.openjdk.btrace.libs.agent.org.jctools'
+    relocate 'org.objectweb.asm', 'org.openjdk.btrace.libs.org.objectweb.asm'
+    relocate 'org.slf4j', 'org.openjdk.btrace.libs.org.slf4j'
+}
+
+task bootJar(type: ShadowJar) {
+    group 'Build'
+    archiveBaseName.set('btrace-boot')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    destinationDirectory = libsDir
+
+
+    include includes['boot']
+
+    configurations = [project.configurations.artifact]
+    relocate 'org.jctools', 'org.openjdk.btrace.libs.boot.org.jctools'
+    relocate 'org.objectweb.asm', 'org.openjdk.btrace.libs.org.objectweb.asm'
+    relocate 'org.slf4j', 'org.openjdk.btrace.libs.org.slf4j'
+}
+
+task clientJar(type: ShadowJar) {
+    group 'Build'
+    archiveBaseName.set('btrace-client')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    destinationDirectory = libsDir
+
+    include includes['client']
+
+    configurations = [project.configurations.artifact]
+    relocate 'org.jctools', 'org.openjdk.btrace.libs.client.org.jctools'
+    relocate 'org.objectweb.asm', 'org.openjdk.btrace.libs.client.org.objectweb.asm'
+    relocate 'org.slf4j', 'org.openjdk.btrace.libs.client.org.slf4j'
+}
+
+task apiJar(type: Jar) {
+    group 'Build'
+    description 'Creates API JAR for compile-time dependencies'
+    archiveBaseName.set('btrace-api')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    destinationDirectory = libsDir
+
+    from(project(':btrace-api').sourceSets.main.output)
+}
+
+task uberJar(type: ShadowJar) {
+    group 'Build'
+    description 'Creates uber JAR with embedded agent and boot JARs'
+    archiveBaseName.set('btrace')
+    archiveVersion.set('')
+    archiveClassifier.set('')
+    destinationDirectory = libsDir
+
+    dependsOn agentJar, bootJar
+
+    from(project(':btrace-client').sourceSets.main.output)
+    from(project(':btrace-agent').sourceSets.main.output)
+    from(project(':btrace-compiler').sourceSets.main.output)
+    from(project(':btrace-core').sourceSets.main.output)
+    from(project(':btrace-runtime').sourceSets.main.output)
+    from(project(':btrace-instr').sourceSets.main.output)
+
+    manifest {
+        attributes(
+            'Main-Class': 'org.openjdk.btrace.client.Main',
+            'BTrace-Agent-Embedded': 'META-INF/embedded/btrace-agent.jar',
+            'BTrace-Boot-Embedded': 'META-INF/embedded/btrace-boot.jar',
+            'BTrace-Version': version
+        )
+    }
+
+    configurations = [project.configurations.artifact]
+    relocate 'org.jctools', 'org.openjdk.btrace.libs.uber.org.jctools'
+    relocate 'org.objectweb.asm', 'org.openjdk.btrace.libs.org.objectweb.asm'
+    relocate 'org.slf4j', 'org.openjdk.btrace.libs.org.slf4j'
+
+    doLast {
+        def uberJarFile = archiveFile.get().asFile
+        ant.zip(destfile: uberJarFile, update: true) {
+            zipfileset(file: agentJar.archiveFile.get().asFile, fullpath: 'META-INF/embedded/btrace-agent.jar')
+            zipfileset(file: bootJar.archiveFile.get().asFile, fullpath: 'META-INF/embedded/btrace-boot.jar')
+        }
+    }
+}
+
+task fixPermissions(type: Exec) {
+    onlyIf {
+        !OperatingSystem.current().isWindows()
+    }
+    commandLine 'chmod', '500', "${distTarget}/bin/btrace"
+    commandLine 'chmod', '500', "${distTarget}/bin/btracec"
+    commandLine 'chmod', '500', "${distTarget}/bin/btracer"
+    commandLine 'chmod', '500', "${distTarget}/bin/btracex"
+
+    dependsOn processResources
+}
+
+task copyDtraceLib(type: Copy) {
+    from "${projectDir}/../btrace-dtrace/build/dtrace/libs"
+    into "${distTarget}/libs/"
+}
+
+task copyExtensions(type: Copy) {
+    group 'Build'
+    description 'Copy extension ZIP archives to extensions/ directory'
+    into "${distTarget}/extensions/"
+}
+
+// Copy the btracex CLI shaded jar into libs
+
+// Discover all extension subprojects and wire copyExtensions dynamically to avoid hard-coded paths
+gradle.projectsEvaluated {
+    def extProjects = rootProject.subprojects.findAll { it.plugins.hasPlugin('org.openjdk.btrace.extension') }
+    if (extProjects.isEmpty()) {
+        logger.lifecycle("[btrace-dist] No BTrace extension projects found. Skipping extension packaging.")
+    } else {
+        tasks.named('copyExtensions').configure { t ->
+            extProjects.each { sp ->
+                // Depend on packaging task and copy any *-extension.zip from its distributions folder
+                t.dependsOn("${sp.path}:packageExtension")
+                t.from(sp.layout.buildDirectory.dir('distributions')) {
+                    include "*-extension.zip"
+                }
+            }
+        }
+    }
+}
+
+task explodeExtensions {
+    group 'Build'
+    description 'Explode extension ZIP archives into extension subdirectories'
+    dependsOn copyExtensions
+
+    doLast {
+        def extensionsDir = file("${distTarget}/extensions")
+        if (!extensionsDir.exists()) {
+            return
+        }
+
+        extensionsDir.listFiles().each { file ->
+            if (file.name.endsWith('-extension.zip')) {
+                // Extract extension name from filename: btrace-metrics-2.3.0-SNAPSHOT-extension.zip -> btrace-metrics
+                def extensionName = file.name.replaceAll(/-\d+.*-extension\.zip$/, '')
+                def targetDir = new File(extensionsDir, extensionName)
+                targetDir.mkdirs()
+
+                // Explode ZIP into extension directory
+                copy {
+                    from zipTree(file)
+                    into targetDir
+                }
+
+                logger.info("Exploded extension ${file.name} into ${extensionName}/")
+            }
+        }
+    }
+}
+
+task buildZip(type: Zip) {
+    dependsOn agentJar, bootJar, clientJar, fixPermissions, explodeExtensions
+    from "${distTarget}"
+    include "**/*"
+
+    archiveBaseName.set('btrace')
+    archiveVersion.set("v${project.version}")
+    archiveClassifier.set("bin")
+    destinationDirectory = new File(project.buildDir, "distributions")
+}
+
+task buildSdkmanZip(type: Zip) {
+    from "${distBase}"
+    include "**/*"
+
+    archiveBaseName.set('btrace')
+    archiveVersion.set("v${project.version}")
+    archiveClassifier.set("sdkman-bin")
+    destinationDirectory = new File(project.buildDir, "distributions")
+}
+
+task buildTgz(type: Tar) {
+    into ('/'){
+        from "${distTarget}"
+        include '**/*'
+    }
+
+    archiveBaseName.set('btrace')
+    archiveVersion.set("v${project.version}")
+    archiveClassifier.set("bin")
+    destinationDirectory = new File(project.buildDir, "distributions")
+    archiveExtension.set('tar.gz')
+    compression = Compression.GZIP
+}
+
+ospackage {
+    packageName = 'btrace'
+    release = 1
+    os = LINUX
+
+    into '/opt/btrace'
+
+    from("${distTarget}/bin") {
+        into 'bin'
+        fileMode 0550
+    }
+
+    from("${distTarget}/libs") {
+        into 'libs'
+    }
+
+    from("${distTarget}/docs") {
+        into 'docs'
+    }
+
+    from("${distTarget}/samples") {
+        into 'samples'
+    }
+
+    link('/usr/local/bin/btrace', '/opt/btrace/bin/btrace')
+    link('/usr/local/bin/btracer', '/opt/btrace/bin/btracer')
+    link('/usr/local/bin/btracec', '/opt/btrace/bin/btracec')
+    link('/usr/local/bin/btracex', '/opt/btrace/bin/btracex')
+}
+
+buildDeb {
+    requires('openjdk-8-jdk')
+}
+
+copyDtraceLib.dependsOn project(':btrace-dtrace').build
+shadowJar.dependsOn agentJar, bootJar, clientJar, copyDtraceLib, copyExtensions
+buildTgz.dependsOn agentJar, bootJar, clientJar, fixPermissions, copyDtraceLib, processResources, explodeExtensions
+buildZip.dependsOn agentJar, bootJar, clientJar, fixPermissions, copyDtraceLib, processResources, explodeExtensions
+buildSdkmanZip.dependsOn agentJar, bootJar, clientJar, fixPermissions, copyDtraceLib, processResources, explodeExtensions
+buildDeb.dependsOn agentJar, bootJar, clientJar, fixPermissions, copyDtraceLib, processResources, explodeExtensions
+buildRpm.dependsOn agentJar, bootJar, clientJar, fixPermissions, copyDtraceLib, processResources, explodeExtensions
+build.dependsOn buildSdkmanZip, buildZip, buildTgz, buildDeb, buildRpm
+
+// Docker build tasks
+task buildDockerContext(type: Copy, dependsOn: [agentJar, bootJar, clientJar, copyDtraceLib, processResources, fixPermissions]) {
+    group 'Docker'
+    description 'Prepare Docker build context with BTrace distribution'
+
+    from "${distTarget}"
+    into "${buildDir}/docker-context/btrace"
+    fileMode = 0644
+
+    doLast {
+        // Copy entrypoint script
+        copy {
+            from "${projectDir}/../docker/docker-entrypoint.sh"
+            into "${buildDir}/docker-context"
+        }
+        // Copy .dockerignore to build context so Docker can use it
+        copy {
+            from "${projectDir}/../docker/.dockerignore"
+            into "${buildDir}/docker-context"
+        }
+    }
+}
+
+task buildDockerImage(type: Exec, dependsOn: buildDockerContext) {
+    group 'Docker'
+    description 'Build main Debian-based Docker image'
+
+    onlyIf {
+        project.hasProperty('dockerEnabled') &&
+        (project.hasProperty('dockerBuildx') ?
+            'docker buildx version'.execute().waitFor() == 0 :
+            'docker --version'.execute().waitFor() == 0)
+    }
+
+    workingDir "${projectDir}/../docker"
+
+    def buildArgs = [
+        'docker', 'build',
+        '--build-arg', "BTRACE_VERSION=${project.version}",
+        '-t', "btrace/btrace:${project.version}",
+        '-t', "btrace/btrace:latest",
+        '-f', 'Dockerfile',
+        "${buildDir}/docker-context"
+    ]
+
+    if (project.hasProperty('dockerBuildx')) {
+        buildArgs.add(1, 'buildx')
+        buildArgs.addAll(['--platform', 'linux/amd64,linux/arm64'])
+    }
+
+    commandLine buildArgs
+}
+
+task buildDockerImageAlpine(type: Exec, dependsOn: buildDockerContext) {
+    group 'Docker'
+    description 'Build Alpine-based Docker image'
+
+    onlyIf {
+        project.hasProperty('dockerEnabled') &&
+        (project.hasProperty('dockerBuildx') ?
+            'docker buildx version'.execute().waitFor() == 0 :
+            'docker --version'.execute().waitFor() == 0)
+    }
+
+    workingDir "${projectDir}/../docker"
+
+    def buildArgs = [
+        'docker', 'build',
+        '--build-arg', "BTRACE_VERSION=${project.version}",
+        '-t', "btrace/btrace:${project.version}-alpine",
+        '-t', "btrace/btrace:latest-alpine",
+        '-f', 'Dockerfile.alpine',
+        "${buildDir}/docker-context"
+    ]
+
+    if (project.hasProperty('dockerBuildx')) {
+        buildArgs.add(1, 'buildx')
+        buildArgs.addAll(['--platform', 'linux/amd64,linux/arm64'])
+    }
+
+    commandLine buildArgs
+}
+
+task buildDockerImageDistroless(type: Exec, dependsOn: buildDockerContext) {
+    group 'Docker'
+    description 'Build distroless Docker image'
+
+    onlyIf {
+        project.hasProperty('dockerEnabled') &&
+        (project.hasProperty('dockerBuildx') ?
+            'docker buildx version'.execute().waitFor() == 0 :
+            'docker --version'.execute().waitFor() == 0)
+    }
+
+    workingDir "${projectDir}/../docker"
+
+    def buildArgs = [
+        'docker', 'build',
+        '--build-arg', "BTRACE_VERSION=${project.version}",
+        '-t', "btrace/btrace:${project.version}-distroless",
+        '-t', "btrace/btrace:latest-distroless",
+        '-f', 'Dockerfile.distroless',
+        file("${buildDir}/docker-context").absolutePath
+    ]
+
+    if (project.hasProperty('dockerBuildx')) {
+        buildArgs.add(1, 'buildx')
+        buildArgs.addAll(['--platform', 'linux/amd64'])
+    }
+
+    commandLine buildArgs
+}
+
+task buildDockerImages {
+    group 'Docker'
+    description 'Build all Docker image variants'
+    dependsOn buildDockerImage, buildDockerImageAlpine, buildDockerImageDistroless
+}
+
+test {
+    doLast {
+        project(':btrace-instr').tasks.test.execute()
+    }
+}
+
+['agent', 'boot', 'client'].each { name ->
+    // Define a temporary directory for the sources
+    def tempDir = new File(buildDir, "tmp/${name}Sources")
+
+    // first, we will copy the classes and make sure there are no empty directories
+    tasks.create(name: "${name}CopySources", type: Copy) {
+        doFirst {
+            tempDir.deleteDir()  // Ensure the directory is clean
+        }
+
+        into tempDir
+
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        gradle.projectsEvaluated {
+            rootProject.childProjects.each { projectName, siblingProject ->
+                // Skip the current project to avoid duplication
+                if (siblingProject != project) {
+                    from(siblingProject.sourceSets.main.allSource) {
+                        include includes["${name}"]
+                        exclude 'META-INF/**'
+                    }
+                }
+            }
+        }
+
+        doLast {
+            // Recursively delete empty directories
+            def deleteEmptyDirs
+            deleteEmptyDirs = { dir ->
+                dir.eachDir { subDir ->
+                    deleteEmptyDirs(subDir)
+                    if (!subDir.listFiles().any()) {
+                        subDir.deleteDir()
+                    }
+                }
+            }
+            deleteEmptyDirs(tempDir)
+        }
+    }
+
+    // we will use the output of the previous task to crate the JAR
+    tasks.create(name: "${name}SourcesJar", type: Jar, dependsOn: "${name}CopySources") {
+        group 'Documentation'
+        description "Build the btrace-${name} sources jar."
+
+        archiveAppendix = "${name}"
+        archiveClassifier = "sources"
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+        from tempDir
+    }
+
+    tasks.create(name: "${name}Javadoc", type: Javadoc) {
+        group 'Documentation'
+        description "Generates Javadoc API documentation for the btrace-${name}."
+
+        title = "btrace-${name}"
+        destinationDir = file("${project.docsDir}/${name}/javadoc")
+        classpath = files(compileJava.destinationDirectory) + configurations.artifact.asFileTree
+        options.addStringOption('Xdoclint:all,-missing', '-quiet')
+        failOnError false
+
+        project.parent.subprojects.each { subproject ->
+            // Skip the current project to avoid duplication
+            if (subproject != project) {
+                // Add source from sibling projects based on filter
+                source subproject.sourceSets.main.java.matching {
+                    include includes["${name}"]
+                }
+            }
+        }
+
+        // Include classpath of all sibling projects
+        project.parent.subprojects.each { subproject ->
+            // Skip the current project to avoid duplication
+            if (subproject != project) {
+                classpath += subproject.sourceSets.main.compileClasspath
+            }
+        }
+    }
+
+
+    tasks.create(name: "${name}JavadocJar", type: Jar) {
+        group 'Documentation'
+        description "Build the btrace-${name} javadoc jar."
+
+        archiveAppendix = "${name}"
+        archiveClassifier = "javadoc"
+        from tasks["${name}Javadoc"].getOutputs()
+    }
+}
+
+sdkman {
+    consumerKey = project.hasProperty("sdkman.key") ? project.property("sdkman.key") : System.getenv('SDKMAN_API_KEY')
+    consumerToken = project.hasProperty("sdkman.token") ? project.property("sdkman.token") : System.getenv('SDKMAN_API_TOKEN')
+    candidate = "btrace"
+    version = "${project.version}"
+    url = "https://github.com/btraceio/btrace/releases/download/v${project.version}/btrace-v${project.version}-sdkman-bin.zip"
+    hashtag = "btrace"
+}
+
+["sdkReleaseVersion", "sdkAnnounceVersion"].forEach {
+    tasks[it].onlyIf {
+        !project.version.toString().endsWith("-SNAPSHOT")
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            // Central Portal URLs (OSSRH was sunset on June 30, 2025)
+            def releasesRepoUrl = "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
+            def snapshotsRepoUrl = "https://central.sonatype.com/repository/maven-snapshots/"
+            url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl
+
+            credentials {
+                // Use Central Portal user token credentials
+                username = project.hasProperty("sonatype.user") ? project.property("sonatype.user") : System.getenv('SONATYPE_USER')
+                password = project.hasProperty("sonatype.password") ? project.property("sonatype.password") : System.getenv('SONATYPE_PASSWORD')
+            }
+        }
+    }
+
+    publications {
+        agent(MavenPublication) {
+            artifactId 'btrace-agent'
+            groupId 'io.btrace'
+            artifact agentJar
+            artifact agentSourcesJar {
+                archiveClassifier = "sources"
+            }
+            artifact agentJavadocJar {
+                archiveClassifier = "javadoc"
+            }
+            pom.withXml {
+                addPomDetails(asNode(), 'btrace-agent')
+            }
+        }
+
+        client(MavenPublication) {
+            artifactId 'btrace-client'
+            groupId 'io.btrace'
+            artifact clientJar
+            artifact clientSourcesJar {
+                archiveClassifier = "sources"
+            }
+            artifact clientJavadocJar {
+                archiveClassifier = "javadoc"
+            }
+            pom.withXml {
+                addPomDetails(asNode(), 'btrace-client')
+            }
+        }
+
+        boot(MavenPublication) {
+            artifactId 'btrace-boot'
+            groupId 'io.btrace'
+            artifact bootJar
+            artifact bootSourcesJar {
+                archiveClassifier = "sources"
+            }
+            artifact bootJavadocJar {
+                archiveClassifier = "javadoc"
+            }
+            pom.withXml {
+                addPomDetails(asNode(), 'btrace-boot')
+            }
+        }
+    }
+}
+
+def addPomDetails(node, name) {
+    node.appendNode('name', name)
+    node.appendNode('url', 'https://github.com/btraceio/btrace')
+    node.appendNode('description', 'BTrace: A safe, dynamic tracing tool for the Java platform')
+    def scmNode = node.appendNode('scm')
+    scmNode.appendNode('url', 'https://github.com/btraceio/btrace')
+    scmNode.appendNode('connection', 'scm:git:https://github.com/btraceio/btrace.git')
+    scmNode.appendNode('developerConnection', 'scm:git:https://github.com/btraceio/btrace.git')
+
+    def licenseNode = node.appendNode('licenses').appendNode('license')
+    licenseNode.appendNode('name', 'GNU General Public License, version 2, with the Classpath Exception')
+    licenseNode.appendNode('url', 'http://openjdk.java.net/legal/gplv2+ce.html')
+
+    def developerNode = node.appendNode('developers').appendNode('developer')
+    developerNode.appendNode('id', 'jbachorik')
+    developerNode.appendNode('name', 'Jaroslav Bachorik')
+    developerNode.appendNode('email', 'j.bachorik@btrace.io')
+}
+
+signing {
+    def signingKey = project.hasProperty('gpg.signing.key') ? project.property('gpg.signing.key') : System.getenv("GPG_SIGNING_KEY")
+    def signingPwd = project.hasProperty('gpg.signing.pwd') ? project.property('gpg.signing.pwd') : System.getenv("GPG_SIGNING_PWD")
+
+    if (signingKey != null && signingPwd != null) {
+        useInMemoryPgpKeys(signingKey, signingPwd)
+    }
+    sign publishing.publications.agent
+    sign publishing.publications.boot
+    sign publishing.publications.client
+}
