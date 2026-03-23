@@ -932,7 +932,7 @@ final class Preprocessor {
     InsnList il = new InsnList();
     int cnt = 0;
     for (MethodNode mn : cn.methods) {
-      if (mn.visibleAnnotations != null) {
+    
         AnnotationNode an = mn.visibleAnnotations.get(0);
         if (an.desc.equals(Constants.ONEVENT_DESC)) {
           il.add(new InsnNode(Opcodes.DUP));
@@ -953,7 +953,7 @@ final class Preprocessor {
                   false));
           il.add(new InsnNode(Opcodes.AASTORE));
         }
-      }
+    
     }
     if (cnt > 0) {
       InsnList newArray = new InsnList();
