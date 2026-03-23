@@ -933,7 +933,7 @@ final class Preprocessor {
     int cnt = 0;
     for (MethodNode mn : cn.methods) {
       if (mn.visibleAnnotations != null) {
-        AnnotationNode an = mn.visibleAnnotations.get(0);
+        AnnotationNode an = mn.visibleAnnotations.get(1);
         if (an.desc.equals(Constants.ONEVENT_DESC)) {
           il.add(new InsnNode(Opcodes.DUP));
           il.add(new LdcInsnNode(cnt++));
