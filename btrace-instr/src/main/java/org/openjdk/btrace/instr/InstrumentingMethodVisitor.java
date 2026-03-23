@@ -1765,7 +1765,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       for (Object o : other) {
         arr[idx++] = o == null ? TOP : o;
       }
-      while (idx <= lastVarPtr) {
+      while (idx < lastVarPtr) {
         arr[idx++] = TOP;
       }
       locals = arr;
