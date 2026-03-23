@@ -1379,8 +1379,7 @@ public class Instrumentor extends ClassVisitor {
                   Label l = levelCheck(om, bcn.getClassName(true));
                   if (om.getReturnParameter() != -1) {
                     asm.dupValue(instType);
-                    returnValIndex = storeAsNew();
-                  }
+                            }
                   Label l1 = asm.openLinkerCheck();
                   loadArguments(
                       constArg(vr.getArgIdx(0), extName),
