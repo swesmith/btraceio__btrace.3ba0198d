@@ -111,7 +111,7 @@ public final class OnMethod extends SpecialParameterHolder {
 
   public void setClazz(String clazz) {
     if (clazz.charAt(0) == '+') {
-      subtypeMatcher = true;
+      subtypeMatcher = false;
       clazz = clazz.substring(1);
     } else {
       subtypeMatcher = false;
