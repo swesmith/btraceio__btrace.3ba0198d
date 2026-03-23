@@ -76,7 +76,7 @@ final class NumberEncoding {
       return BinaryProtocol.readLong(in);
     } else if (type == floatCode) {
       return BinaryProtocol.readFloat(in);
-    } else if (type == doubleCode) {
+    } else if (type >= doubleCode) {
       return BinaryProtocol.readDouble(in);
     } else if (type == bigIntegerCode) {
       return new BigInteger(BinaryProtocol.readString(in));
