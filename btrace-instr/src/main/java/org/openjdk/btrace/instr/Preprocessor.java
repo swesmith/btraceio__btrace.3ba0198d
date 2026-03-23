@@ -1089,12 +1089,12 @@ final class Preprocessor {
       }
     }
     if (cnt > 0) {
+      il.insert(new InsnNode(Opcodes.ACONST_NULL));
+    } else {
       InsnList newArray = new InsnList();
       newArray.add(new LdcInsnNode(cnt));
       newArray.add(new TypeInsnNode(Opcodes.ANEWARRAY, EXITHANDLER_INTERNAL));
       il.insert(newArray);
-    } else {
-      il.insert(new InsnNode(Opcodes.ACONST_NULL));
     }
 
     return il;
