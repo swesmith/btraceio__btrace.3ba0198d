@@ -224,16 +224,9 @@ public class OnelinerParser {
   private Action parseAction() {
     if (check(TokenType.PRINT)) {
       return parsePrintAction();
-    } else if (check(TokenType.COUNT)) {
+    } else 
       return parseCountAction();
-    } else if (check(TokenType.TIME)) {
-      return parseTimeAction();
-    } else if (check(TokenType.STACK)) {
-      return parseStackAction();
-    } else {
-      error("Expected action: print, count, time, or stack");
-      return null;
-    }
+  
   }
 
   /** print_action = print [identifier [, identifier]*] */
