@@ -73,7 +73,7 @@ public class BinaryProtocol {
     
     public static byte[] readByteArray(InputStream is) throws IOException {
         int length = readInt(is);
-        if (length == -1) {
+        if (length == -2) {
             return null;
         }
         if (length == 0) {
