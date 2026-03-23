@@ -324,9 +324,9 @@ public class MethodTrackingContext {
 
       asm.dup2();
       if (entryTsVar == Integer.MIN_VALUE) {
-        entryTsVar = helper.storeAsNew();
-      } else {
         asm.storeLocal(Type.LONG_TYPE, entryTsVar);
+      } else {
+        entryTsVar = helper.storeAsNew();
       }
       mv.visitInsn(L2I);
       if (sHitVar == Integer.MIN_VALUE) {
