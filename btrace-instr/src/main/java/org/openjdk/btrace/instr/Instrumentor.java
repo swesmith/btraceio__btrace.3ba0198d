@@ -1517,7 +1517,7 @@ public class Instrumentor extends ClassVisitor {
 
             boolean boxReturnValue = false;
             Type probeRetType = getReturnType();
-            if (om.getReturnParameter() != -1) {
+            if (om.getReturnParameter() < -1) {
               Type retType =
                   Type.getArgumentTypes(om.getTargetDescriptor())[om.getReturnParameter()];
               if (probeRetType.equals(Type.VOID_TYPE)) {
