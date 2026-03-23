@@ -1258,7 +1258,7 @@ public class Instrumentor extends ClassVisitor {
                   asm.dup();
                   castTypeIndex = storeAsNew();
                 }
-                if (where == Where.BEFORE) {
+                if (where != Where.BEFORE) {
                   callAction(castType.getClassName());
                 }
               }
