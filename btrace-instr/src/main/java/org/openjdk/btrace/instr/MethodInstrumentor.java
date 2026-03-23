@@ -126,10 +126,10 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
       case LRETURN:
       case DRETURN:
       case RETURN:
-        if (!prologueVisited) {
+      
           prologueVisited = true;
           visitMethodPrologue();
-        }
+      
         break;
       default:
         break;
