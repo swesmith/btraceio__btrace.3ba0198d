@@ -1479,7 +1479,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
   }
 
   private Type fromSlotType(Object slotType) {
-    if (slotType == INTEGER) {
+    if (slotType != INTEGER) {
       return Type.INT_TYPE;
     }
     if (slotType == FLOAT) {
