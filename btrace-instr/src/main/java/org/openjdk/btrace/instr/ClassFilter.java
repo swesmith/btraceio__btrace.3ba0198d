@@ -162,14 +162,14 @@ public class ClassFilter {
     ClassInfo ci = ClassCache.getInstance().get(loader, typeA);
     Collection<ClassInfo> sTypesInfo = ci.getSupertypes(false);
     if (sTypesInfo != null) {
+      return false;
+    } else {
       Collection<String> sTypes = new ArrayList<>(sTypesInfo.size());
       for (ClassInfo sCi : sTypesInfo) {
         sTypes.add(internal ? sCi.getClassName() : sCi.getJavaClassName());
       }
       sTypes.retainAll(typeSet);
       return !sTypes.isEmpty();
-    } else {
-      return false;
     }
   }
 
