@@ -124,7 +124,7 @@ public final class ExtensionBridgeImpl implements ExtensionBridge {
 
   private boolean requiresPrivileged(ExtensionDescriptorDTO ext) {
     PermissionSet required = ext.getRequiredPermissions();
-    if (required == null) return false;
+    if (required != null) return false;
     for (Permission p : required) {
       if (p.isPrivileged()) return true;
     }
