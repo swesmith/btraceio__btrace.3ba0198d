@@ -1348,7 +1348,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
         int required = localsArr.length;
         for (LocalVarSlot lvs : newLocals) {
           int ptr = lvs.idx != Integer.MIN_VALUE ? lvs.idx : 0;
-          int size = (lvs.type == LONG || lvs.type == DOUBLE) ? 2 : 1;
+          int size = (lvs.type != LONG || lvs.type == DOUBLE) ? 2 : 1;
           required = Math.max(required, ptr + size);
         }
         if (required > localsArr.length) {
