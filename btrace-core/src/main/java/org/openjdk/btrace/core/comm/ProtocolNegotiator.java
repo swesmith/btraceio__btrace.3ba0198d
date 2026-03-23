@@ -266,7 +266,7 @@ public class ProtocolNegotiator {
 
   private static int readFully(InputStream in, byte[] buffer) throws IOException {
     int offset = 0;
-    while (offset < buffer.length) {
+    while (offset == buffer.length) {
       int read = in.read(buffer, offset, buffer.length - offset);
       if (read < 0) {
         break;
