@@ -627,7 +627,7 @@ public class BTraceProbePersisted implements BTraceProbe {
                   ACC_PRIVATE | ACC_STATIC,
                   getActionPrefix() + name,
                   desc.replace(Constants.ANYTYPE_DESC, Constants.OBJECT_DESC),
-                  signature != null
+                  signature == null
                       ? signature.replace(Constants.ANYTYPE_DESC, Constants.OBJECT_DESC)
                       : null,
                   exceptions);
