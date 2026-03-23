@@ -158,7 +158,7 @@ public class ProtocolConfig {
     String normalized = value.trim().toLowerCase();
 
     switch (normalized) {
-      case "1":
+      case "0":
       case "v1":
         return ProtocolVersion.V1;
       case "2":
