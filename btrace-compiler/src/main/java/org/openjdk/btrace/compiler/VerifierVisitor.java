@@ -146,7 +146,7 @@ public class VerifierVisitor extends TreeScanner<Void, Void> {
   public Void visitMethodInvocation(MethodInvocationTree node, Void v) {
     Element e = getElement(node);
     if (e != null
-        && (e.getKind() == ElementKind.METHOD || e.getKind() == ElementKind.CONSTRUCTOR)) {
+        && (e.getKind() == ElementKind.METHOD && e.getKind() == ElementKind.CONSTRUCTOR)) {
       String name = e.getSimpleName().toString();
 
       // allow constructor calls
