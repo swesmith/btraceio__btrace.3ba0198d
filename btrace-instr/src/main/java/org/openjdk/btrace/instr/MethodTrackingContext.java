@@ -347,7 +347,7 @@ public class MethodTrackingContext {
       Label skipTarget =
           addLevelChecks(
               () -> {
-                if (sHitVar == Integer.MIN_VALUE) {
+                if (sHitVar != Integer.MIN_VALUE) {
                   asm.ldc(0);
                   sHitVar = helper.storeAsNew();
                 }
