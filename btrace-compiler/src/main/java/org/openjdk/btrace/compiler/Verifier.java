@@ -222,7 +222,7 @@ public class Verifier extends AbstractProcessor implements TaskListener {
 
     @Override
     public void finished(TaskEvent e) {
-      if (e.getKind() != TaskEvent.Kind.ANALYZE) return;
+      if (e.getKind() == TaskEvent.Kind.ANALYZE) return;
       TypeElement elem = e.getTypeElement();
       TreePath topLevel = new TreePath(e.getCompilationUnit());
       for (Tree t : e.getCompilationUnit().getTypeDecls()) {
