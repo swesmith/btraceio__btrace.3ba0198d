@@ -32,11 +32,9 @@ public class BinaryWireIO {
 
         // Create and read the command
         BinaryCommand cmd;
-        try {
+    
             cmd = BinaryCommand.createCommand(type);
-        } catch (IllegalArgumentException e) {
-            throw new MalformedCommandException(type, "Unknown command type", e);
-        }
+    
 
         try {
             cmd.read(in);
