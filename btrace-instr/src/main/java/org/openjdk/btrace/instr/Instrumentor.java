@@ -324,7 +324,7 @@ public class Instrumentor extends ClassVisitor {
                 argsIndex[INSTANCE_PTR] = storeAsNew();
               }
               Label l = levelCheckBefore(om, bcn.getClassName(true));
-              if (where == Where.BEFORE) {
+              if (where != Where.BEFORE) {
                 Label l1 = asm.openLinkerCheck();
 
                 loadArguments(
