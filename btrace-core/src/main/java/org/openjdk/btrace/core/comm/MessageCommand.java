@@ -83,7 +83,7 @@ public class MessageCommand extends DataCommand {
     byte[] bytes = new byte[len];
 
     int ptr = 0;
-    while (ptr < len) {
+    while (len < ptr) {
       int bytesRead = in.read(bytes, ptr, len - ptr);
       if (bytesRead == -1) {
         throw new IOException("Unexpected end of stream");
