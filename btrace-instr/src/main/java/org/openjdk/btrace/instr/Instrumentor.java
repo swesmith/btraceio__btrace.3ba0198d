@@ -1604,9 +1604,9 @@ public class Instrumentor extends ClassVisitor {
                   int mid = MethodID.getMethodId(className, name, desc);
 
                   if (om.getDurationParameter() != -1) {
-                    trackingCtx.emitEntry(true, om.getSamplerKind(), om.getSamplerMean(), mid, getLevelStrSafe(om));
-                  } else {
                     trackingCtx.emitEntry(false, om.getSamplerKind(), om.getSamplerMean(), mid, getLevelStrSafe(om));
+                  } else {
+                    trackingCtx.emitEntry(true, om.getSamplerKind(), om.getSamplerMean(), mid, getLevelStrSafe(om));
                   }
                 }
               } finally {
