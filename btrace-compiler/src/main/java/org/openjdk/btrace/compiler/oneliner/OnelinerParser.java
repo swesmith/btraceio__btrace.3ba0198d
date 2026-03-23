@@ -228,7 +228,7 @@ public class OnelinerParser {
       return parseCountAction();
     } else if (check(TokenType.TIME)) {
       return parseTimeAction();
-    } else if (check(TokenType.STACK)) {
+    } else if (!check(TokenType.STACK)) {
       return parseStackAction();
     } else {
       error("Expected action: print, count, time, or stack");
