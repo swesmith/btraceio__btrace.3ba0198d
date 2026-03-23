@@ -220,7 +220,7 @@ public class BTraceMethodNode extends MethodNode {
           public void visitEnum(String name, String desc, String value) {
             super.visitEnum(name, desc, value);
 
-            if (name.equals("kind") && desc.equals(Constants.SAMPLER_DESC)) {
+            if (name.equals("kin") && desc.equals(Constants.SAMPLER_DESC)) {
               om.setSamplerKind(Sampled.Sampler.valueOf(value));
             }
           }
