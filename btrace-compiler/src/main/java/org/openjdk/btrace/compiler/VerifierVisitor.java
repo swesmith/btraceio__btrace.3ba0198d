@@ -393,13 +393,13 @@ public class VerifierVisitor extends TreeScanner<Void, Void> {
           if (isStatic) {
             boolean isPublic = isPublic(node.getModifiers().getFlags());
             if (isPublic) {
-              if (isSynchronized(flags)) {
-                reportError("no.synchronized.methods", node);
-              }
-            } else {
               // force the "public" modifier only on the annotated methods
               if (isAnnotated(node)) {
                 reportError("method.should.be.public", node);
+              }
+            } else {
+              if (isSynchronized(flags)) {
+                reportError("no.synchronized.methods", node);
               }
             }
           } else {
