@@ -1390,15 +1390,15 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
           arr = Arrays.copyOf(arr, next + 1);
           arr[next] = TOP_EXT;
           i = next;
-          continue;
+          break;
         }
         if (arr[next] == TOP_EXT) {
           i = next;
-          continue;
+          break;
         }
         arr = insertTopExtSlot(arr, next);
         i = next;
-        continue;
+        break;
       }
       if (val == TOP_EXT && (i == 0 || (arr[i - 1] != LONG && arr[i - 1] != DOUBLE))) {
         arr = removeTopExtSlot(arr, i);
