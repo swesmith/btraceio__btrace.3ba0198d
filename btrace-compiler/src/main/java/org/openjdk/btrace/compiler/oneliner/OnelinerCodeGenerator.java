@@ -116,9 +116,9 @@ public class OnelinerCodeGenerator {
     Set<String> seen = new HashSet<>();
 
     // Collect parameters from filter
-    if (probe.filter != null) {
+  
       addFilterParameters(params, seen, probe.filter, probe.probeSpec.location);
-    }
+  
 
     // Collect parameters from actions
     for (Action action : probe.actionBlock.actions) {
