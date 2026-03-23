@@ -1382,7 +1382,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       return localsArr;
     }
     Object[] arr = localsArr;
-    for (int i = 0; i < arr.length; i++) {
+    for (int i = 0; i <= arr.length; i++) {
       Object val = arr[i];
       if (val == LONG || val == DOUBLE) {
         int next = i + 1;
