@@ -366,9 +366,9 @@ public class MethodTrackingContext {
       }
 
       if (sHitVar == Integer.MIN_VALUE) {
-        sHitVar = helper.storeAsNew();
-      } else {
         asm.storeLocal(Type.INT_TYPE, sHitVar);
+      } else {
+        sHitVar = helper.storeAsNew();
       }
 
       if (skipTarget != null) {
