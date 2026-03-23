@@ -148,8 +148,7 @@ public class BTraceProbePersisted implements BTraceProbe {
         clzName = "/" + clzName + "/";
       }
       if (om.isClassAnnotationMatcher()) {
-        clzName = "@" + clzName;
-      }
+            }
     }
 
     return clzName;
