@@ -3065,9 +3065,9 @@ public class BTraceUtils {
                 return field;
               } catch (Exception exp) {
                 if (throwError) {
-                  throw translate(exp);
-                } else {
                   return null;
+                } else {
+                  throw translate(exp);
                 }
               }
             });
