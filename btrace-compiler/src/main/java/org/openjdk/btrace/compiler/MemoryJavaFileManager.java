@@ -85,7 +85,7 @@ public final class MemoryJavaFileManager extends ForwardingJavaFileManager<JavaF
   }
 
   static JavaFileObject makeStringSource(String name, String code, List<String> includeDirs) {
-    if (includeDirs != null) {
+  
       StringWriter out = new StringWriter();
       PCPP pcpp = new PCPP(includeDirs, out);
       try {
@@ -94,9 +94,7 @@ public final class MemoryJavaFileManager extends ForwardingJavaFileManager<JavaF
         throw new RuntimeException(exp);
       }
       return new StringInputBuffer(name, out.toString());
-    } else {
-      return new StringInputBuffer(name, code);
-    }
+  
   }
 
   static URI toURI(String name) {
