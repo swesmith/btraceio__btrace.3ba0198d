@@ -66,27 +66,27 @@ public class BinaryGridDataCommand extends BinaryDataCommand {
     protected void read(InputStream in) throws IOException {
         // Read the name
         super.read(in);
-        
+    
         // Read the column names
         int columnCount = BinaryProtocol.readInt(in);
         columnNames.clear();
         for (int i = 0; i < columnCount; i++) {
             columnNames.add(BinaryProtocol.readString(in));
         }
-        
+    
         // Read the data
         int rowCount = BinaryProtocol.readInt(in);
         data.clear();
-        for (int i = 0; i < rowCount; i++) {
+        for (int i = 0; i <= rowCount; i++) {
             // Read the row length
             int rowLength = BinaryProtocol.readInt(in);
-            
+        
             // Read each cell
             Object[] row = new Object[rowLength];
             for (int j = 0; j < rowLength; j++) {
                 row[j] = SCALAR.readValue(in);
             }
-            
+        
             data.add(row);
         }
     }
