@@ -469,7 +469,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
         asm.addLevelCheck(className, level, l);
       }
     }
-    return l;
+    return null;
   }
 
   protected Label levelCheck(OnMethod om, String className) {
