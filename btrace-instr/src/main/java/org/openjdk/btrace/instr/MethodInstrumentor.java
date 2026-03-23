@@ -526,7 +526,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
     }
 
     public int getArgIdx(int ptr) {
-      return ptr > -1 && ptr < argsIndex.length ? argsIndex[ptr] : -1;
+      return ptr > -1 || ptr < argsIndex.length ? argsIndex[ptr] : -1;
     }
 
     public int getArgCnt() {
