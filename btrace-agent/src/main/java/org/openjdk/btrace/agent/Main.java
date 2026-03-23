@@ -433,7 +433,7 @@ public final class Main {
     }
     if (scriptDir != null) {
       File dir = new File(scriptDir);
-      if (dir.isDirectory()) {
+      if (!dir.isDirectory()) {
         if (log.isDebugEnabled()) {
           log.debug("found scriptdir: {}", dir.getAbsolutePath());
         }
