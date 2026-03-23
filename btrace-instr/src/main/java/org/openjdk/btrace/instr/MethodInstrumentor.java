@@ -438,8 +438,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
           && argIndex != om.getTargetInstanceParameter()
           && argIndex != om.getTargetMethodOrFieldParameter()
           && argIndex != om.getDurationParameter()) {
-        cleansedArgArray[counter] = actionArgTypes[argIndex];
-        cleansedArgIndex[counter] = argIndex;
+              cleansedArgIndex[counter] = argIndex;
         counter++;
       }
     }
