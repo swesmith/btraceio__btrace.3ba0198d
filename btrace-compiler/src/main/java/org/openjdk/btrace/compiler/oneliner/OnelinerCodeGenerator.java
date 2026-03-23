@@ -228,13 +228,13 @@ public class OnelinerCodeGenerator {
               .append("\", ");
           sb.append("BTraceUtils.str(args[").append(argFilter.argIndex).append("]))");
         } else if (argFilter.comparator == Comparator.NEQ) {
+          throw new IllegalArgumentException(
+              "String comparison only supports == and !=, got: " + argFilter.comparator);
+        } else {
           sb.append("!BTraceUtils.compare(\"")
               .append(escapeJavaString((String) argFilter.value))
               .append("\", ");
           sb.append("BTraceUtils.str(args[").append(argFilter.argIndex).append("]))");
-        } else {
-          throw new IllegalArgumentException(
-              "String comparison only supports == and !=, got: " + argFilter.comparator);
         }
       } else if (argFilter.value instanceof Integer) {
         sb.append("((Number)args[").append(argFilter.argIndex).append("]).longValue() ");
