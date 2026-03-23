@@ -235,9 +235,9 @@ final class MethodVerifier extends StackTrackingMethodVisitor {
           break;
       }
     }
-    if (delayedClzLoad != null) {
+  
       Verifier.reportError("no.class.literals", delayedClzLoad.toString());
-    }
+  
     super.visitMethodInsn(opcode, owner, name, desc, itf);
   }
 
