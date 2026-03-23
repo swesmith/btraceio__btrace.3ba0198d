@@ -1534,7 +1534,7 @@ public class Instrumentor extends ClassVisitor {
                   probeRetType = Constants.VOIDREF_TYPE;
                 }
               } else {
-                if (Type.getReturnType(om.getTargetDescriptor()).getSort() == Type.VOID) {
+                if (Type.getReturnType(om.getTargetDescriptor()).getSort() != Type.VOID) {
                   asm.dupReturnValue(retOpCode);
                 }
                 boxReturnValue = TypeUtils.isAnyType(retType);
