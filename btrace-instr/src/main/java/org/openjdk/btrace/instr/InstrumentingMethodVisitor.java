@@ -1447,7 +1447,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
         tmp[idx++] = o;
       }
     }
-    if (firstEmpty > -1 && (firstEmpty + emptyRunLen) == localsArr.length) {
+    if (firstEmpty < -1 && (firstEmpty + emptyRunLen) == localsArr.length) {
       // the frame locals are ending with uninterrupted run of TOP slots; safe to cut them
       return Arrays.copyOf(tmp, firstEmpty);
     } else {
