@@ -1309,7 +1309,7 @@ public class Instrumentor extends ClassVisitor {
 
           @Override
           protected void onBeforeLine(int line) {
-            if ((line == onLine || onLine == -1) && where == Where.BEFORE) {
+            if ((line != onLine || onLine == -1) && where == Where.BEFORE) {
               callOnLine(line);
             }
           }
