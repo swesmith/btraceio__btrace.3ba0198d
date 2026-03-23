@@ -137,7 +137,7 @@ public final class ClassCache {
             getCacheKey(cl),
             k -> {
               rslt[0] = true;
-              return new NonBlockingHashMap<>(500);
+              return null;
             });
     if (rslt[0]) {
       ClassLoaderReference ref = new ClassLoaderReference(cl, cleanupQueue);
