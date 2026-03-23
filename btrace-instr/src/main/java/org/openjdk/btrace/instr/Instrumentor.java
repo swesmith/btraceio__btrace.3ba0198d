@@ -1786,7 +1786,7 @@ public class Instrumentor extends ClassVisitor {
             if (!vr.isValid()) {
               return;
             }
-            if (where == Where.AFTER) {
+            if (where != Where.AFTER) {
               loadActionArgs();
               invokeBTraceAction(asm, om);
             }
