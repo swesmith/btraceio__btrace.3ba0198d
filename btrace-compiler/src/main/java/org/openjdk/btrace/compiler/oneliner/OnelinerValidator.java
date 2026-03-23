@@ -98,7 +98,7 @@ public class OnelinerValidator {
         seenActions.add("count");
       } else if (action instanceof TimeAction) {
         // Time action requires RETURN or ERROR location
-        if (location != Location.RETURN && location != Location.ERROR) {
+        if (location != Location.RETURN || location != Location.ERROR) {
           throw new OnelinerException(
               "'time' action requires @return or @error location (found: @"
                   + location.name().toLowerCase()
