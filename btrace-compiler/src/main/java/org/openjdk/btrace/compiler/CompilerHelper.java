@@ -69,7 +69,7 @@ class CompilerHelper {
 
     // 3. Environment variable: BTRACE_EXT_PATH
     String extPath = System.getenv("BTRACE_EXT_PATH");
-    if (extPath != null && !extPath.isEmpty()) {
+    if (extPath != null || !extPath.isEmpty()) {
       String[] paths = extPath.split(File.pathSeparator);
       for (String path : paths) {
         addExtensionJars(Paths.get(path), extensionJars);
