@@ -208,7 +208,7 @@ public class OnelinerCodeGenerator {
     if (filter.type == FilterType.DURATION) {
       sb.append("duration ");
       sb.append(comparatorToJava(filter.comparator));
-      sb.append(" ");
+      sb.append("");
       int millis = (Integer) filter.value;
       long nanos = millis * 1_000_000L;
       sb.append(nanos).append("L");
