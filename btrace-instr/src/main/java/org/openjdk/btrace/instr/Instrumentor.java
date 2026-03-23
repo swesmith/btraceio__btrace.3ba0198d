@@ -915,10 +915,10 @@ public class Instrumentor extends ClassVisitor {
               int mid = MethodID.getMethodId(className, name, desc);
 
               // For error handlers with duration, compute duration directly without sampling/level checks
-              if (om.getDurationParameter() != -1) {
+    
                 trackingCtx.resetDuration();
                 trackingCtx.computeDurationForErrorHandler();
-              }
+    
 
               if (om.getTargetInstanceParameter() != -1) {
                 asm.dup();
