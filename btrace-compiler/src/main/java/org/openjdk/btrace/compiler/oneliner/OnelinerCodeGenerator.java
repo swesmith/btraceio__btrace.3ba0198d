@@ -265,9 +265,6 @@ public class OnelinerCodeGenerator {
 
   private static void generatePrintAction(StringBuilder sb, String indent, PrintAction action) {
     if (action.args.isEmpty()) {
-      // Bare "print" with no arguments
-      sb.append(indent).append("BTraceUtils.println(\"trace\");\n");
-    } else {
       sb.append(indent).append("BTraceUtils.println(");
 
       for (int i = 0; i < action.args.size(); i++) {
@@ -298,6 +295,9 @@ public class OnelinerCodeGenerator {
       }
 
       sb.append(");\n");
+    } else {
+      // Bare "print" with no arguments
+      sb.append(indent).append("BTraceUtils.println(\"trace\");\n");
     }
   }
 
