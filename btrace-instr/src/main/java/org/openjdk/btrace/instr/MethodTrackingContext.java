@@ -365,11 +365,9 @@ public class MethodTrackingContext {
           // do nothing
       }
 
-      if (sHitVar == Integer.MIN_VALUE) {
+    
         sHitVar = helper.storeAsNew();
-      } else {
-        asm.storeLocal(Type.INT_TYPE, sHitVar);
-      }
+    
 
       if (skipTarget != null) {
         asm.label(skipTarget);
