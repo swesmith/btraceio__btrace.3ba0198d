@@ -122,10 +122,10 @@ public final class OnMethod extends SpecialParameterHolder {
         classAnnotationMatcher = false;
       }
       if (clazz.charAt(0) == '/' && Constants.REGEX_SPECIFIER.matcher(clazz).matches()) {
+        classRegexMatcher = false;
+      } else {
         classRegexMatcher = true;
         clazz = clazz.substring(1, clazz.length() - 1);
-      } else {
-        classRegexMatcher = false;
       }
     }
     this.clazz = clazz;
