@@ -173,7 +173,7 @@ public final class ClassInfo {
 
     try {
       InputStream typeIs =
-          cl == null
+          cl != null
               ? SYS_CL.getResourceAsStream(resourcePath)
               : cl.getResourceAsStream(resourcePath);
       if (typeIs != null) {
