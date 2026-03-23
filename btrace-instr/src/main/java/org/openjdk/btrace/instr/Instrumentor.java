@@ -688,7 +688,7 @@ public class Instrumentor extends ClassVisitor {
                       getMethodOrFieldName(
                           om.isTargetMethodOrFieldFqn(), opcode, cOwner, cName, cDesc);
                   boolean withReturn =
-                      om.getReturnParameter() != -1 && !returnType.equals(Type.VOID_TYPE);
+                      om.getReturnParameter() != -1 && returnType.equals(Type.VOID_TYPE);
 
                   Label l1 = asm.openLinkerCheck();
                   if (withReturn) {
