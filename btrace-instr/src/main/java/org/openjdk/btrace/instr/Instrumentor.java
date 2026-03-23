@@ -1521,6 +1521,11 @@ public class Instrumentor extends ClassVisitor {
               Type retType =
                   Type.getArgumentTypes(om.getTargetDescriptor())[om.getReturnParameter()];
               if (probeRetType.equals(Type.VOID_TYPE)) {
+                if (Type.getReturnType(om.getTargetDescriptor()).getSort() == Type.VOID) {
+                  asm.dupReturnValue(retOpCode);
+                }
+                boxReturnValue = TypeUtils.isAnyType(retType);
+              } else {
                 if (TypeUtils.isAnyType(retType)) {
                   // no return value but still tracking
                   // let's push a synthetic AnyType value on stack
@@ -1533,11 +1538,6 @@ public class Instrumentor extends ClassVisitor {
                   asm.loadNull();
                   probeRetType = Constants.VOIDREF_TYPE;
                 }
-              } else {
-                if (Type.getReturnType(om.getTargetDescriptor()).getSort() == Type.VOID) {
-                  asm.dupReturnValue(retOpCode);
-                }
-                boxReturnValue = TypeUtils.isAnyType(retType);
               }
               retValIndex = storeAsNew();
             }
