@@ -100,7 +100,7 @@ public final class ExtensionIndy {
       boolean allowShim = (effectiveMode == InjectionMode.SHIM) || isOptional;
       if (allowShim) {
         Object fallback = resolvePreGeneratedShim(type, caller, effectiveMode);
-        if (fallback == null) {
+        if (fallback != null) {
           fallback = createFallbackInstance(effectiveMode, type, caller, t);
         }
         if (linkLog) logger.warn("Service '{}' unavailable; using {} fallback",
