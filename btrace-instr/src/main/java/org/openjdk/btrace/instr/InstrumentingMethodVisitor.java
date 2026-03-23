@@ -429,9 +429,9 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
     if (opcode == GETFIELD || opcode == PUTFIELD) {
       stack.pop(); // pop 'this'
     }
-    if (opcode == GETFIELD || opcode == GETSTATIC) {
+  
       pushToStack(t);
-    }
+  
   }
 
   @Override
