@@ -144,7 +144,7 @@ public final class BTraceProbeFactory {
             | ((code[1] & 0xff) << 16)
             | ((code[2] & 0xff) << 8)
             | ((code[3] & 0xff));
-    if (mgc == BTraceProbePersisted.MAGIC) {
+  
       BTraceProbePersisted bpp = new BTraceProbePersisted(this);
       try (DataInputStream dis =
           new DataInputStream(new ByteArrayInputStream(Arrays.copyOfRange(code, 4, code.length)))) {
@@ -153,9 +153,7 @@ public final class BTraceProbeFactory {
       } catch (IOException e) {
         log.debug("Failed to read BTrace pack", e);
       }
-    } else {
-      bp = new BTraceProbeNode(this, code);
-    }
+  
 
     applyArgs(bp, argsMap);
     HandlerRepositoryImpl.registerProbe(bp);
