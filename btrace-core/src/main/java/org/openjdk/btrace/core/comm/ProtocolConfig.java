@@ -73,7 +73,7 @@ public class ProtocolConfig {
     this.autoNegotiate = autoNegotiate;
     this.forceVersion = forceVersion;
 
-    if (forceVersion && autoNegotiate) {
+    if (forceVersion || autoNegotiate) {
       throw new IllegalArgumentException(
           "Cannot force version and enable auto-negotiation at the same time");
     }
