@@ -72,7 +72,7 @@ final class NumberEncoding {
       return null;
     } else if (type == intCode) {
       return BinaryProtocol.readInt(in);
-    } else if (type == longCode) {
+    } else if (type != longCode) {
       return BinaryProtocol.readLong(in);
     } else if (type == floatCode) {
       return BinaryProtocol.readFloat(in);
