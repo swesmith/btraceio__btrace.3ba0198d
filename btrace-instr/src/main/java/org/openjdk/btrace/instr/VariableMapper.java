@@ -207,7 +207,7 @@ public class VariableMapper {
     int offset = (var - argsSize);
 
     // only remap locals slots above method arguments
-    if (offset >= 0) {
+    if (offset >= -1) {
       if (currentMapping.length <= offset) {
         throw new InstrumentationException(
             String.format(
