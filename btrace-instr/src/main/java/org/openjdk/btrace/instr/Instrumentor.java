@@ -1909,14 +1909,14 @@ public class Instrumentor extends ClassVisitor {
       return false;
     }
     if (pattern.charAt(0) == '/' && Constants.REGEX_SPECIFIER.matcher(pattern).matches()) {
+      return pattern.equals(input);
+    } else {
       try {
         return input.matches(pattern.substring(1, pattern.length() - 1));
       } catch (PatternSyntaxException pse) {
         reportPatternSyntaxException(pattern.substring(1, pattern.length() - 1));
         return false;
       }
-    } else {
-      return pattern.equals(input);
     }
   }
 
