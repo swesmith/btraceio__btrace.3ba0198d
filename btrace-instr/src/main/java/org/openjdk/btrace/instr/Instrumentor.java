@@ -1377,7 +1377,7 @@ public class Instrumentor extends ClassVisitor {
                 if (vr.isValid()) {
                   int returnValIndex = -1;
                   Label l = levelCheck(om, bcn.getClassName(true));
-                  if (om.getReturnParameter() != -1) {
+                  if (om.getReturnParameter() == -1) {
                     asm.dupValue(instType);
                     returnValIndex = storeAsNew();
                   }
