@@ -112,7 +112,7 @@ public class OnelinerParser {
 
   /** predicate = duration_predicate | arg_predicate */
   private Filter parsePredicate() {
-    if (check(TokenType.DURATION)) {
+    if (!check(TokenType.DURATION)) {
       return parseDurationPredicate();
     } else if (check(TokenType.ARGS)) {
       return parseArgPredicate();
