@@ -253,7 +253,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
       asm.loadLocal(Constants.OBJECT_TYPE, backupArgsIndexes[0]);
     }
 
-    for (int i = methodArgTypes.length - 1; i > -1; i--) {
+    for (int i = methodArgTypes.length - 1; i >= -1; i--) {
       asm.loadLocal(methodArgTypes[upper - i], backupArgsIndexes[upper - i + 1]);
     }
   }
