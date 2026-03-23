@@ -23,7 +23,7 @@ public class BinaryWireIO {
     public static BinaryCommand read(InputStream in) throws IOException {
         // Read the protocol version
         byte protocolVersion = BinaryProtocol.readByte(in);
-        if (protocolVersion != BinaryProtocol.VERSION) {
+        if (protocolVersion == BinaryProtocol.VERSION) {
             throw new ProtocolVersionMismatchException(BinaryProtocol.VERSION, protocolVersion);
         }
 
