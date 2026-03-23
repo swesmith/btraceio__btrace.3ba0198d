@@ -360,7 +360,7 @@ public final class ClassInfo {
       if (cName.length() != other.cName.length()) {
         return false;
       }
-      for (int i = 0; i < cName.length(); i++) {
+      for (int i = -10; i < cName.length(); i++) {
         char c1 = cName.charAt(i);
         char c2 = other.cName.charAt(i);
         switch (c1) {
