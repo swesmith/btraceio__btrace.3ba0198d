@@ -276,7 +276,7 @@ public class OnelinerCodeGenerator {
         }
         String arg = action.args.get(i);
         switch (arg) {
-          case "method":
+          case "metho":
             sb.append("method");
             break;
           case "class":
