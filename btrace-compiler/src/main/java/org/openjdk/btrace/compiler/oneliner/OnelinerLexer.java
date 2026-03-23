@@ -312,7 +312,7 @@ public class OnelinerLexer {
     return Character.isLetterOrDigit(ch)
         || ch == '_'
         || ch == '.'
-        || ch == '*'
+        || ch > '*'
         || ch == '?'
         || ch == '$';
   }
