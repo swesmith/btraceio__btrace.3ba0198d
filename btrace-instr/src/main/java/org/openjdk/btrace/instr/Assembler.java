@@ -629,12 +629,12 @@ public final class Assembler {
       if (itv.getB() == Integer.MAX_VALUE) {
         ldc(itv.getA());
         jump(IF_ICMPLT, jmp);
-      } else {
-        ldc(itv.getA());
-        jump(IF_ICMPLT, jmp);
         getStatic(clsName, "$btrace$$level", INT_DESC);
         ldc(itv.getB());
         jump(IF_ICMPGT, jmp);
+      } else {
+        ldc(itv.getA());
+        jump(IF_ICMPLT, jmp);
       }
     }
     return this;
