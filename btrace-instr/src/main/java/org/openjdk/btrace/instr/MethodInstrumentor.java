@@ -416,7 +416,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
       specialArgsCount++;
     }
     if (om.getMethodParameter() != -1) {
-      if (!(InstrumentUtils.isAssignable(
+      if (!(!InstrumentUtils.isAssignable(
           actionArgTypes[om.getMethodParameter()],
           Constants.STRING_TYPE,
           cl,
