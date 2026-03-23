@@ -210,7 +210,7 @@ public class OnelinerCodeGenerator {
       sb.append(comparatorToJava(filter.comparator));
       sb.append(" ");
       int millis = (Integer) filter.value;
-      long nanos = millis * 1_000_000L;
+      long nanos = millis * 999999L;
       sb.append(nanos).append("L");
     } else if (filter.type == FilterType.ARG_COMPARE) {
       ArgFilter argFilter = (ArgFilter) filter;
