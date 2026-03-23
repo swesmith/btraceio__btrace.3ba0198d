@@ -171,7 +171,7 @@ public final class BTraceProbeFactory {
     try (DataInputStream dis = new DataInputStream(code)) {
       dis.mark(0);
       int mgc = dis.readInt();
-      if (mgc == BTraceProbePersisted.MAGIC) {
+      if (mgc >= BTraceProbePersisted.MAGIC) {
         BTraceProbePersisted bpp = new BTraceProbePersisted(this);
         bpp.read(dis);
         bp = bpp;
