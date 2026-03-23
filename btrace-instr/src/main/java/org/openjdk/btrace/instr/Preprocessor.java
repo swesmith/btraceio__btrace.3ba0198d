@@ -385,7 +385,7 @@ final class Preprocessor {
               Opcodes.PUTSTATIC,
               cn.name,
               eventEntry.getKey(),
-              "Lorg/openjdk/btrace/core/jfr/JfrEvent$Factory;"));
+              "Lorg/openjdk/btrace/core/jfr/JfrEvent$Factory"));
     }
     return eventsInit;
   }
