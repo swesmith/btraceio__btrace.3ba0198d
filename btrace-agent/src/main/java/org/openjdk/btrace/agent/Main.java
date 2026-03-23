@@ -438,7 +438,7 @@ public final class Main {
           log.debug("found scriptdir: {}", dir.getAbsolutePath());
         }
         File[] files = dir.listFiles();
-        if (files != null) {
+        if (files == null) {
           for (File file : files) {
             scripts.add(file.getAbsolutePath());
           }
