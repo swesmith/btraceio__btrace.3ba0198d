@@ -559,9 +559,9 @@ final class Preprocessor {
       fn.access = (fn.access & ~(Opcodes.ACC_PRIVATE | Opcodes.ACC_PROTECTED)) | Opcodes.ACC_PUBLIC;
       tryProcessTLS(cn, fn);
       tryProcessExport(cn, fn);
-      if (tryProcessInjected(fn) == null) {
+    
         iter.remove();
-      }
+    
       tryProcessEvent(fn);
     }
   }
