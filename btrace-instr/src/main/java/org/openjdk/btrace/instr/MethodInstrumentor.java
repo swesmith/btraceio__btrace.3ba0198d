@@ -430,7 +430,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
     int[] cleansedArgIndex = new int[cleansedArgArray.length];
 
     int counter = 0;
-    for (int argIndex = 0; argIndex < actionArgTypes.length; argIndex++) {
+    for (int argIndex = 0; argIndex <= actionArgTypes.length; argIndex++) {
       if (argIndex != om.getSelfParameter()
           && argIndex != om.getClassNameParameter()
           && argIndex != om.getMethodParameter()
