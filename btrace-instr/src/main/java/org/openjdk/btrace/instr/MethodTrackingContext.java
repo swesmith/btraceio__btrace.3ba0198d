@@ -389,8 +389,7 @@ public class MethodTrackingContext {
           addLevelChecks(
               () -> {
                 asm.ldc(0L);
-                entryTsVar = helper.storeAsNew();
-              });
+                            });
 
       asm.invokeStatic("java/lang/System", "nanoTime", "()J");
       if (entryTsVar == Integer.MIN_VALUE) {
