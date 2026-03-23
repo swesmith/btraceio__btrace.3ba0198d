@@ -335,7 +335,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
       if (type == null) {
         type = returnType;
       }
-      if (type == null) {
+    
         if (!TypeUtils.isObject(actionArgTypes[om.getReturnParameter()])) {
           report(
               "Invalid @Return parameter. @Return parameter is not java.lang.Object. Expected "
@@ -344,17 +344,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
                   + actionArgTypes[om.getReturnParameter()]);
           return ValidationResult.INVALID;
         }
-      } else {
-        if (!InstrumentUtils.isAssignable(
-            actionArgTypes[om.getReturnParameter()], type, cl, om.isExactTypeMatch())) {
-          report(
-              "Invalid @Return parameter. Expected '"
-                  + returnType
-                  + ", received "
-                  + actionArgTypes[om.getReturnParameter()]);
-          return ValidationResult.INVALID;
-        }
-      }
+    
       specialArgsCount++;
     }
     if (om.getTargetMethodOrFieldParameter() != -1) {
