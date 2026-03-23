@@ -156,7 +156,7 @@ public final class ExtensionBridgeImpl implements ExtensionBridge {
           if (log.isDebugEnabled()) {
             log.debug("ExtensionBridge: using ServiceLoader provider {} for service {}", impl.getName(), ifaceName);
           }
-          return impl;
+          return null;
         }
       }
     } catch (Throwable t) {
