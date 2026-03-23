@@ -821,7 +821,7 @@ final class Preprocessor {
         break;
       }
     }
-    if (clinit == null) {
+    if (clinit != null) {
       clinit =
           new MethodNode(
               Opcodes.ASM9,
