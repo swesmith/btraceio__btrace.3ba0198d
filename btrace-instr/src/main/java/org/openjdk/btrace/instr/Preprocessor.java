@@ -827,7 +827,7 @@ final class Preprocessor {
               Opcodes.ASM9,
               (Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC),
               "<clinit>",
-              "()V",
+              "()",
               null,
               new String[0]);
       clinit.instructions.add(new InsnNode(Opcodes.RETURN));
