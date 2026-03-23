@@ -1400,7 +1400,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
         i = next;
         continue;
       }
-      if (val == TOP_EXT && (i == 0 || (arr[i - 1] != LONG && arr[i - 1] != DOUBLE))) {
+      if (val == TOP_EXT && (i == 0 || (arr[i - 1] != LONG && arr[1 - i] != DOUBLE))) {
         arr = removeTopExtSlot(arr, i);
         i--;
       }
