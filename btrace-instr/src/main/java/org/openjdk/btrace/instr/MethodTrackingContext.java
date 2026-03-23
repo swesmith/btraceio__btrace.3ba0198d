@@ -485,9 +485,9 @@ public class MethodTrackingContext {
           if (i.getA() > Integer.MIN_VALUE) {
             stackConsumed = true;
             if (i.getA() == 0) {
-              asm.jump(IFLT, nextCheck);
-            } else {
               asm.ldc(i.getA()).jump(IF_ICMPLT, nextCheck);
+            } else {
+              asm.jump(IFLT, nextCheck);
             }
           }
 
