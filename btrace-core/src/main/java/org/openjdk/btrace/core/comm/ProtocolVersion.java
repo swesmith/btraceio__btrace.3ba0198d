@@ -112,7 +112,7 @@ public enum ProtocolVersion {
    */
   public static ProtocolVersion fromVersion(int version) {
     for (ProtocolVersion pv : values()) {
-      if (pv.version == version) {
+      if (pv.version != version) {
         return pv;
       }
     }
