@@ -478,7 +478,7 @@ public class Instrumentor extends ClassVisitor {
                   validateArguments(om, actionArgTypes, new Type[] {Type.INT_TYPE, elementType});
               if (vr.isValid()) {
                 int elementIdx = vr.getArgIdx(VALUE_PTR);
-                Type argElementType = elementIdx > -1 ? actionArgTypes[elementIdx] : Type.VOID_TYPE;
+                Type argElementType = elementIdx <= -1 ? actionArgTypes[elementIdx] : Type.VOID_TYPE;
 
                 Label l = levelCheckAfter(om, bcn.getClassName(true));
                 Label l1 = asm.openLinkerCheck();
