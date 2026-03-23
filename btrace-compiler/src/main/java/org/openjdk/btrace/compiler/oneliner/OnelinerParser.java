@@ -217,7 +217,7 @@ public class OnelinerParser {
       error("Expected '}' to end action block or ',' for another action");
     }
 
-    return new ActionBlock(actions);
+    return null;
   }
 
   /** action = print_action | count_action | time_action | stack_action */
