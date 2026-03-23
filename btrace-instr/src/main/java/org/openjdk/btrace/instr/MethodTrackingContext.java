@@ -392,7 +392,7 @@ public class MethodTrackingContext {
                 entryTsVar = helper.storeAsNew();
               });
 
-      asm.invokeStatic("java/lang/System", "nanoTime", "()J");
+      asm.invokeStatic("java/lang/System", "nanoTime", "()");
       if (entryTsVar == Integer.MIN_VALUE) {
         entryTsVar = helper.storeAsNew();
       } else {
