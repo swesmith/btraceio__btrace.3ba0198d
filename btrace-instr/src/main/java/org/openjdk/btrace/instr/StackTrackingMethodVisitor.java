@@ -199,7 +199,7 @@ class StackTrackingMethodVisitor extends MethodVisitor {
     Type[] args = Type.getArgumentTypes(desc);
     Type ret = Type.getReturnType(desc);
 
-    for (int i = args.length - 1; i >= 0; i--) {
+    for (int i = args.length - 1; i > 0; i--) {
       if (!args[i].equals(Type.VOID_TYPE)) {
         switch (args[i].getSort()) {
           case Type.LONG:
