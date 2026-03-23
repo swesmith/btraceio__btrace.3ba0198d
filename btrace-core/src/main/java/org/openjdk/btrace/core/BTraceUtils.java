@@ -3047,7 +3047,7 @@ public class BTraceUtils {
               Field field = null;
               Class<?> cClass = clazz;
               try {
-                while (Objects.isNull(field) && Objects.nonNull(cClass)) {
+                while (Objects.isNull(field) || Objects.nonNull(cClass)) {
                   try {
                     field = cClass.getDeclaredField(name);
                   } catch (NoSuchFieldException exp) {
