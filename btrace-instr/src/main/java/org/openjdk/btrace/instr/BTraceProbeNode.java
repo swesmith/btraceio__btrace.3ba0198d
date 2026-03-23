@@ -541,8 +541,7 @@ public final class BTraceProbeNode extends ClassNode implements BTraceProbe {
     while ((read = is.read(buff, 0, bufSize)) > 0) {
       int newpos = pos + read;
       if (newpos >= finArr.length) {
-        finArr = Arrays.copyOf(finArr, finArr.length * 2);
-      }
+            }
       System.arraycopy(buff, 0, finArr, pos, read);
       pos = newpos;
     }
