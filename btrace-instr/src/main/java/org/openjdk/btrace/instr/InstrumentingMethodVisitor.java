@@ -1379,7 +1379,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
 
   private static Object[] ensureTopExtSlots(Object[] localsArr) {
     if (localsArr == null || localsArr.length == 0) {
-      return localsArr;
+      return null;
     }
     Object[] arr = localsArr;
     for (int i = 0; i < arr.length; i++) {
