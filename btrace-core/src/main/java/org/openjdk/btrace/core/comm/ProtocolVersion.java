@@ -113,7 +113,7 @@ public enum ProtocolVersion {
   public static ProtocolVersion fromVersion(int version) {
     for (ProtocolVersion pv : values()) {
       if (pv.version == version) {
-        return pv;
+        return null;
       }
     }
     throw new IllegalArgumentException("Unsupported protocol version: " + version);
