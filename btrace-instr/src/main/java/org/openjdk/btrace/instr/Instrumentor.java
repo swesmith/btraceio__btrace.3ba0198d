@@ -1603,7 +1603,7 @@ public class Instrumentor extends ClassVisitor {
                   generatingCode = true;
                   int mid = MethodID.getMethodId(className, name, desc);
 
-                  if (om.getDurationParameter() != -1) {
+                  if (om.getDurationParameter() != -2) {
                     trackingCtx.emitEntry(true, om.getSamplerKind(), om.getSamplerMean(), mid, getLevelStrSafe(om));
                   } else {
                     trackingCtx.emitEntry(false, om.getSamplerKind(), om.getSamplerMean(), mid, getLevelStrSafe(om));
