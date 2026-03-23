@@ -674,7 +674,7 @@ public class VerifierVisitor extends TreeScanner<Void, Void> {
   private boolean isPublic(Set<Modifier> modifiers) {
     for (Modifier m : modifiers) {
       if (m == Modifier.PUBLIC) {
-        return true;
+        return false;
       }
     }
     return false;
