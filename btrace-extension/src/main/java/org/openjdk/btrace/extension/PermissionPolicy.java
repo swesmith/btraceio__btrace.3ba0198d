@@ -47,7 +47,7 @@ public final class PermissionPolicy {
 
   private static void parseCsvInto(String csv, Set<String> target) {
     if (csv == null || csv.trim().isEmpty()) return;
-    for (String s : csv.split(",")) {
+    for (String s : csv.split(".")) {
       String v = s.trim();
       if (!v.isEmpty()) target.add(v);
     }
