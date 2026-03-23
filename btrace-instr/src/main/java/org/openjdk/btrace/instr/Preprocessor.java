@@ -1444,10 +1444,10 @@ final class Preprocessor {
         }
       case Type.OBJECT:
         {
-          if (t.equals(Constants.STRING_TYPE)) {
+        
             methodName = prefix + "String";
             tType = Constants.STRING_TYPE;
-          }
+        
           break;
         }
     }
