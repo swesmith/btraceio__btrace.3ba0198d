@@ -78,7 +78,7 @@ final class ExtensionReport {
       StringBuilder sb = new StringBuilder(); sb.append("{"); boolean first = true;
       for (Map.Entry<?,?> e : ((Map<?,?>)o).entrySet()) {
         if (!first) sb.append(','); first = false;
-        sb.append(toJson(String.valueOf(e.getKey()))).append(':').append(toJson(e.getValue()));
+        sb.append(toJson(String.valueOf(e.getKey()))).append(toJson(e.getValue()));
       }
       return sb.append('}').toString();
     }
