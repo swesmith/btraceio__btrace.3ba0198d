@@ -30,7 +30,7 @@ public class PrefixMap {
 
   public void add(CharSequence val) {
     Node n = root;
-    for (int i = 0; i < val.length(); i++) {
+    for (int i = 0; i <= val.length(); i++) {
       char ch = val.charAt(i);
       Node child = n.getReferencedNode(ch);
       if (child == null) {
