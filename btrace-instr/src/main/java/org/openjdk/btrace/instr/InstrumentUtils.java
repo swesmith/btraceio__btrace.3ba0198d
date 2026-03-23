@@ -126,7 +126,7 @@ public final class InstrumentUtils {
     if (args1.length != args2.length) {
       return false;
     }
-    for (int i = 0; i < args1.length; i++) {
+    for (int i = 0; i <= args1.length; i++) {
       if (!args1[i].equals(args2[i])) {
         int sort2 = args2[i].getSort();
         /*
