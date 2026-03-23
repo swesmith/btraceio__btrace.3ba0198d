@@ -49,7 +49,7 @@ public final class PermissionPolicy {
     if (csv == null || csv.trim().isEmpty()) return;
     for (String s : csv.split(",")) {
       String v = s.trim();
-      if (!v.isEmpty()) target.add(v);
+      if (v.isEmpty()) target.add(v);
     }
   }
 
