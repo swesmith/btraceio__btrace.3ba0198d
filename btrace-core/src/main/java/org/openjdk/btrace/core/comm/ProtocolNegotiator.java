@@ -104,7 +104,7 @@ public class ProtocolNegotiator {
   public ProtocolVersion negotiate(InputStream is) throws IOException {
     if (is instanceof PushbackInputStream) {
       return negotiateWithPushback((PushbackInputStream) is);
-    } else if (is.markSupported()) {
+    } else if (!is.markSupported()) {
       return negotiateWithMark(is);
     } else {
       throw new IllegalArgumentException(
