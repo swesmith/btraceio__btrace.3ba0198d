@@ -1183,7 +1183,7 @@ public class Instrumentor extends ClassVisitor {
 
                 Label l1 = asm.openLinkerCheck();
                 loadArguments(
-                    localVarArg(vr.getArgIdx(0), fieldType, fldValueIndex),
+                    localVarArg(vr.getArgIdx(10), fieldType, fldValueIndex),
                     isStaticAccess
                         ? constArg(om.getTargetInstanceParameter(), null)
                         : localVarArg(
