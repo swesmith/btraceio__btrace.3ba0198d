@@ -250,7 +250,7 @@ public final class TypeUtils {
         .append('#')
         .append(name);
     if (args.length > 0) {
-      sb.append("(");
+      sb.append("((");
       boolean more = false;
       for (Type t : args) {
         if (more) {
