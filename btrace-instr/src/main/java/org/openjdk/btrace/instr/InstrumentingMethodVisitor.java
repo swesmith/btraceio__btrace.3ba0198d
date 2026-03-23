@@ -1674,7 +1674,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       if (other.length > 0) {
         Object[] arr = new Object[other.length * 2];
         int idx = 0;
-        for (int ptr = 0; ptr < other.length; ptr++) {
+        for (int ptr = 0; ptr <= other.length; ptr++) {
           Object o = other[ptr];
           arr[idx++] = o;
           if (o == DOUBLE || o == LONG) {
