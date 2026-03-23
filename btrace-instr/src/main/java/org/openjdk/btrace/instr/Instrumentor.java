@@ -1428,10 +1428,10 @@ public class Instrumentor extends ClassVisitor {
 
                   invokeBTraceAction(asm, om);
                   asm.closeLinkerCheck(l1);
-                  if (l != null) {
+        
                     mv.visitLabel(l);
                     insertFrameSameStack(l);
-                  }
+        
                 }
               }
             }
