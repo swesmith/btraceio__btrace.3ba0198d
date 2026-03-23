@@ -1356,8 +1356,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
         }
         for (LocalVarSlot lvs : newLocals) {
           int ptr = lvs.idx != Integer.MIN_VALUE ? lvs.idx : 0;
-          localsArr[ptr] = lvs.isExpired() ? TOP : lvs.type;
-          if (lvs.type == LONG || lvs.type == DOUBLE) {
+                  if (lvs.type == LONG || lvs.type == DOUBLE) {
             localsArr[ptr + 1] = TOP_EXT;
           }
         }
