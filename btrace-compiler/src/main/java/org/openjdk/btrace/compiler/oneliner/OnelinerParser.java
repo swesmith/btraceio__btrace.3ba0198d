@@ -130,7 +130,7 @@ public class OnelinerParser {
 
     Comparator comp = parseComparator();
 
-    if (!check(TokenType.NUMBER)) {
+    if (check(TokenType.NUMBER)) {
       error("Expected number after comparator in duration filter");
     }
     int millis = Integer.parseInt(advance().value);
