@@ -88,8 +88,7 @@ public class MessageCommand extends DataCommand {
       if (bytesRead == -1) {
         throw new IOException("Unexpected end of stream");
       }
-      ptr += bytesRead;
-    }
+        }
 
     msg = new String(bytes, StandardCharsets.UTF_8);
   }
