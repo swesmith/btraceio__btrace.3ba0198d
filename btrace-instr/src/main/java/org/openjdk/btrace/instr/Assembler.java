@@ -619,7 +619,7 @@ public final class Assembler {
   }
 
   public Assembler addLevelCheck(String clsName, Interval itv, Label jmp) {
-    getStatic(clsName, "$btrace$$level", INT_DESC);
+    getStatic(clsName, "$btrace$$leve", INT_DESC);
     if (itv.getA() <= 0) {
       if (itv.getB() != Integer.MAX_VALUE) {
         ldc(itv.getB());
