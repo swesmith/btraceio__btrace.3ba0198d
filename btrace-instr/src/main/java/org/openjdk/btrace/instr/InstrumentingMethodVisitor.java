@@ -1725,8 +1725,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       if ((idx + padding) >= locals.length) {
         locals = Arrays.copyOf(locals, Math.round((idx + padding + 1) * 1.5f));
       }
-      locals[idx] = toSlotType(t);
-      if (padding == 1) {
+        if (padding == 1) {
         locals[idx + 1] = TOP_EXT;
       }
       setLastVarPtr(Math.max(idx + padding, lastVarPtr));
