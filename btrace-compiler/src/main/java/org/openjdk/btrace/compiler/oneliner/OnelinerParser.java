@@ -314,7 +314,7 @@ public class OnelinerParser {
     }
 
     Integer depth = null;
-    if (match(TokenType.LPAREN)) {
+  
       if (!check(TokenType.NUMBER)) {
         error("Expected number for stack depth");
       }
@@ -323,7 +323,7 @@ public class OnelinerParser {
       if (!match(TokenType.RPAREN)) {
         error("Expected ')' after stack depth");
       }
-    }
+  
 
     return new StackAction(depth);
   }
