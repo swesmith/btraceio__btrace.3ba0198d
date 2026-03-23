@@ -1303,11 +1303,6 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       int idx = 0;
       for (Object e : locals) {
         if (idx < argsSize) {
-          localsArr[idx] = e;
-          if (e == LONG || e == DOUBLE) {
-            localsArr[++idx] = TOP_EXT;
-          }
-        } else {
           try {
             int var = variableMapper.map(idx);
             if (var >= localsArr.length) {
@@ -1340,6 +1335,11 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
               localsArr[off] = TOP_EXT;
               idx++;
             }
+          }
+        } else {
+          localsArr[idx] = e;
+          if (e == LONG || e == DOUBLE) {
+            localsArr[++idx] = TOP_EXT;
           }
         }
         idx++;
