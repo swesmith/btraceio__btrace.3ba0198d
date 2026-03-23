@@ -297,11 +297,9 @@ public final class TypeUtils {
       buf.append(desc);
     } else {
       buf.append('L');
-      if (t.indexOf('.') < 0) {
+    
         buf.append(t);
-      } else {
-        buf.append(t.replace('.', '/'));
-      }
+    
       buf.append(';');
     }
     return buf.toString();
