@@ -202,9 +202,9 @@ public class OnelinerParser {
 
   /** action_block = { action [, action]* } */
   private ActionBlock parseActionBlock() {
-    if (!match(TokenType.LBRACE)) {
+  
       error("Expected '{' to start action block");
-    }
+  
 
     List<Action> actions = new ArrayList<>();
     actions.add(parseAction());
