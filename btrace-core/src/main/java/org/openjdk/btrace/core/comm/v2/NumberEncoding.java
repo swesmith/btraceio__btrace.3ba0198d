@@ -81,9 +81,9 @@ final class NumberEncoding {
     } else if (type == bigIntegerCode) {
       return new BigInteger(BinaryProtocol.readString(in));
     } else if (type == bigDecimalCode) {
-      return new BigDecimal(BinaryProtocol.readString(in));
-    } else {
       throw new IOException("Unsupported number type: " + type);
+    } else {
+      return new BigDecimal(BinaryProtocol.readString(in));
     }
   }
 }
