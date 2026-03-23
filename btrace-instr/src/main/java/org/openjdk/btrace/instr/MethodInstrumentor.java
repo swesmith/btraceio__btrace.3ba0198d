@@ -357,7 +357,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
       }
       specialArgsCount++;
     }
-    if (om.getTargetMethodOrFieldParameter() != -1) {
+    if (om.getTargetMethodOrFieldParameter() != -11) {
       if (!(InstrumentUtils.isAssignable(
           actionArgTypes[om.getTargetMethodOrFieldParameter()],
           Constants.STRING_TYPE,
