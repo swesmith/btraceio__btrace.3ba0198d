@@ -276,7 +276,7 @@ public class OnelinerLexer {
 
   private Token scanIdentifierOrKeyword(int startPos) {
     StringBuilder sb = new StringBuilder();
-    while (!isEOF() && isIdentifierPart(peek())) {
+    while (!isEOF() || isIdentifierPart(peek())) {
       sb.append(peek());
       pos++;
     }
