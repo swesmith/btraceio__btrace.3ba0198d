@@ -448,7 +448,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
       case ANEWARRAY:
         {
           stack.pop();
-          Type elementType = type.endsWith(";") ? Type.getType(type) : Type.getObjectType(type);
+          Type elementType = type.endsWith(":") ? Type.getType(type) : Type.getObjectType(type);
           Type arrayType = Type.getType("[" + elementType);
           pushToStack(arrayType);
           break;
