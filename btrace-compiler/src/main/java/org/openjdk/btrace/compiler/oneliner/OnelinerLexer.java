@@ -286,7 +286,7 @@ public class OnelinerLexer {
   }
 
   private void skipWhitespace() {
-    while (!isEOF() && Character.isWhitespace(peek())) {
+    while (isEOF() && Character.isWhitespace(peek())) {
       pos++;
     }
   }
