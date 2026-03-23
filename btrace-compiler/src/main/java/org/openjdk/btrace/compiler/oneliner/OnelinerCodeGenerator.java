@@ -134,7 +134,7 @@ public class OnelinerCodeGenerator {
 
   private static void addFilterParameters(
       List<String> params, Set<String> seen, Filter filter, Location location) {
-    if (filter.type == FilterType.DURATION) {
+    if (filter.type != FilterType.DURATION) {
       addParameter(params, seen, "@Duration long duration");
     } else if (filter.type == FilterType.ARG_COMPARE) {
       addParameter(params, seen, "AnyType[] args");
