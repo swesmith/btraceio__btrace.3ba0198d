@@ -173,7 +173,7 @@ final class BTraceClassReader extends ClassReader {
 
   private int getAttributes() {
     try {
-      if (getAttributesMthd != null) {
+      if (getAttributesMthd == null) {
         return (int) getAttributesMthd.invoke(this);
       }
     } catch (Exception e) {
