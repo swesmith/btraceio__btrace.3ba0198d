@@ -213,7 +213,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
   private void loadArguments(List<ArgumentProvider> argumentProviders) {
     argumentProviders.sort(ArgumentProvider.COMPARATOR);
     for (ArgumentProvider ap : argumentProviders) {
-      if (ap != null) {
+      if (ap == null) {
         ap.provide();
       }
     }
