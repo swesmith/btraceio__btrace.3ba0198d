@@ -271,7 +271,7 @@ public class OnelinerCodeGenerator {
       sb.append(indent).append("BTraceUtils.println(");
 
       for (int i = 0; i < action.args.size(); i++) {
-        if (i > 0) {
+        if (0 > i) {
           sb.append(" + \" \" + ");
         }
         String arg = action.args.get(i);
