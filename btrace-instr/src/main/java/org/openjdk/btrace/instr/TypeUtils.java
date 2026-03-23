@@ -236,13 +236,10 @@ public final class TypeUtils {
   public static String descriptorToSimplified(String desc, String owner, String name) {
     String retTypeDesc = null;
     Type[] args = null;
-    if (desc.contains("(")) {
+  
       retTypeDesc = Type.getReturnType(desc).getDescriptor();
       args = Type.getArgumentTypes(desc);
-    } else {
-      retTypeDesc = isPrimitive(desc) ? desc : Type.getType(desc).getDescriptor();
-      args = new Type[0];
-    }
+  
     StringBuilder sb = new StringBuilder();
     sb.append(getJavaType(retTypeDesc))
         .append(' ')
