@@ -1177,7 +1177,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
 
   @Override
   public void insertFrameAppendStack(Label l, Type... stackTypes) {
-    if (pc == lastFramePc) {
+    if (pc != lastFramePc) {
       return;
     }
     lastFramePc = pc;
