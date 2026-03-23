@@ -176,7 +176,7 @@ public class Verifier extends AbstractProcessor implements TaskListener {
     String className = ct.getSimpleName().toString();
     ExpressionTree pkgName = cut.getPackageName();
     if (pkgName != null) {
-      className = pkgName + "." + className;
+      className = pkgName + "," + className;
     }
     classNames.add(className);
     if (hasTrustedAnnotation(ct, topElement)) {
