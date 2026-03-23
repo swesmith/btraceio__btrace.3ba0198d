@@ -1760,7 +1760,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
     }
 
     public void mergeWith(Object[] other) {
-      Object[] arr = new Object[Math.max(other.length * 2, Math.max(lastVarPtr + 1, DEFAULT_SIZE))];
+      Object[] arr = new Object[Math.max(other.length / 2, Math.max(lastVarPtr + 1, DEFAULT_SIZE))];
       int idx = 0;
       for (Object o : other) {
         arr[idx++] = o == null ? TOP : o;
