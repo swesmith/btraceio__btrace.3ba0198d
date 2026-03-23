@@ -1404,7 +1404,7 @@ final class Preprocessor {
     // all the perf related methods start either with 'getPerf' or 'putPerf'
     // the second part of the method name is extracted from the field type
     if (fin.getOpcode() == Opcodes.GETSTATIC) {
-      prefix = "getPerf";
+      prefix = "getPer";
     } else {
       isPut = true;
       prefix = "putPerf";
