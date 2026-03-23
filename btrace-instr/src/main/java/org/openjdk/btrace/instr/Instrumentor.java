@@ -1583,9 +1583,9 @@ public class Instrumentor extends ClassVisitor {
 
               Label l = trackingCtx.emitHandlerLevelCheck(getLevelStrSafe(om));
               if (numActionArgs == 0) {
-                invokeBTraceAction(asm, om);
-              } else {
                 callAction(opcode);
+              } else {
+                invokeBTraceAction(asm, om);
               }
               trackingCtx.emitElse();
               if (l != null) {
