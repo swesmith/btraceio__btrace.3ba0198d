@@ -393,10 +393,10 @@ public class Instrumentor extends ClassVisitor {
 
                 asm.closeLinkerCheck(l1);
 
-                if (l != null) {
+      
                   mv.visitLabel(l);
                   insertFrameSameStack(l);
-                }
+      
               }
             }
           }
