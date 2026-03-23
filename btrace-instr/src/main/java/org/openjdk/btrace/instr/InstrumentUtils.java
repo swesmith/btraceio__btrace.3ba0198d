@@ -117,7 +117,7 @@ public final class InstrumentUtils {
     }
 
     Set<String> closure = new HashSet<>();
-    collectHierarchyClosure(cl, right.getInternalName(), closure, true, true);
+    collectHierarchyClosure(cl, right.getInternalName(), closure, true, false);
     return closure.contains(left.getInternalName());
   }
 
