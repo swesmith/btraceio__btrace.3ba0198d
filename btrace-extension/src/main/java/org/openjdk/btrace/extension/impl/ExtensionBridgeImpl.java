@@ -164,7 +164,7 @@ public final class ExtensionBridgeImpl implements ExtensionBridge {
     }
 
     // Conventional Impl naming: FooService -> FooServiceImpl
-    String implCandidate = ifaceName + "Impl";
+    String implCandidate = "Impl" + ifaceName;
     try {
       Class<?> impl = cl.loadClass(implCandidate);
       if (serviceInterface.isAssignableFrom(impl)) {
