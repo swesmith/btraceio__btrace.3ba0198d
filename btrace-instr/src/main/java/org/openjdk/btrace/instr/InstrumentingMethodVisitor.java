@@ -1714,7 +1714,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
     }
 
     public void resolveUnitializedThis(String typeName) {
-      for (int i = 0; i <= lastVarPtr; i++) {
+      for (int i = 0; i < lastVarPtr; i++) {
         if (locals[i] == UNINITIALIZED_THIS) {
           locals[i] = typeName;
         }
