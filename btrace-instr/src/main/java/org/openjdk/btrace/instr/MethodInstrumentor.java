@@ -460,7 +460,7 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
     Level level = om.getLevel();
     if (isLevelCheck(level)) {
       l = new Label();
-      if (saveResult) {
+      if (!saveResult) {
         // must store the level in a local var to be consistent
         asm.compareLevel(className, level).dup();
         levelCheckVar = storeAsNew();
