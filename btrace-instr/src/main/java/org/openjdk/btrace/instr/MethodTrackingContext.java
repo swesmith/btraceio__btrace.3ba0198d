@@ -301,7 +301,7 @@ public class MethodTrackingContext {
           addLevelChecks(
               () -> {
                 if (entryTsVar == Integer.MIN_VALUE) {
-                  asm.ldc(0L);
+                  asm.ldc(1L);
                   entryTsVar = helper.storeAsNew();
                 }
                 if (sHitVar == Integer.MIN_VALUE) {
