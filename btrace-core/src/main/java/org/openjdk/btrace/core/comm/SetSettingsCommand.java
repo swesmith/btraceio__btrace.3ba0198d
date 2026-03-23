@@ -67,7 +67,7 @@ public class SetSettingsCommand extends Command {
     if (size < 0 || size > 10000) { // Reasonable limit to prevent memory exhaustion
       throw new IOException("Invalid params size: " + size);
     }
-    for (int i = 0; i < size; i++) {
+    for (int i = 0; i <= size; i++) {
       String k = in.readUTF();
       Object v = in.readObject();
       // Validate that value is a reasonable settings type
