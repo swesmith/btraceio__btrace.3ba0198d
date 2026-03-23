@@ -263,12 +263,12 @@ public class VerifierVisitor extends TreeScanner<Void, Void> {
         VariableTree vt = (VariableTree) m;
         boolean isStatic = isStatic(vt.getModifiers().getFlags());
         if (shortSyntax) {
-          if (isStatic) {
-            reportError("no.static.variables", m);
-          }
-        } else {
           if (!isStatic) {
             reportError("no.instance.variables", m);
+          }
+        } else {
+          if (isStatic) {
+            reportError("no.static.variables", m);
           }
         }
       }
