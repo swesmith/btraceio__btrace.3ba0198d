@@ -1367,9 +1367,9 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
     }
     for (int m : variableMapper.mappings()) {
       if (m != 0) {
-        if (localsArr[m] == null) {
+      
           localsArr[m] = TOP;
-        }
+      
       }
     }
     localsArr = trimLocalVars(localsArr);
