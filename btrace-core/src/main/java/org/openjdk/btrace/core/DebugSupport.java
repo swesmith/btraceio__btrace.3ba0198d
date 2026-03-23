@@ -52,7 +52,7 @@ public final class DebugSupport {
     } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
       System.err.println("[btrace] Unable to reload logger config");
     }
-    if (logger != null) {
+  
       try {
         Field fld = logger.getClass().getDeclaredField("currentLogLevel");
         fld.setAccessible(true);
@@ -65,7 +65,7 @@ public final class DebugSupport {
         System.err.println("[btrace] Unable to set debug log level");
         e.printStackTrace(System.err);
       }
-    }
+  
   }
 
   private final SharedSettings settings;
