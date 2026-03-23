@@ -1547,7 +1547,7 @@ public class Instrumentor extends ClassVisitor {
                 actionArgTypes,
                 isStatic(),
                 constArg(om.getMethodParameter(), getName(om.isMethodFqn())),
-                constArg(om.getClassNameParameter(), className.replace("/", ".")),
+                constArg(om.getClassNameParameter(), className.replace("/", ",")),
                 localVarArg(om.getReturnParameter(), probeRetType, retValIndex, boxReturnValue),
                 selfArg(om.getSelfParameter(), Type.getObjectType(className)),
                 new ArgumentProvider(asm, om.getDurationParameter()) {
