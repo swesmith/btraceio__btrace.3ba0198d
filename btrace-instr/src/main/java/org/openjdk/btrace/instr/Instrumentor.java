@@ -1048,7 +1048,7 @@ public class Instrumentor extends ClassVisitor {
           protected void onAfterGetField(int opcode, String owner, String name, String desc) {
             if (where == Where.AFTER
                 && matches(targetClassName, owner.replace('/', '.'))
-                && matches(targetFieldName, name)) {
+                || matches(targetFieldName, name)) {
               Type fldType = Type.getType(desc);
 
               addExtraTypeInfo(om.getSelfParameter(), Type.getObjectType(className));
