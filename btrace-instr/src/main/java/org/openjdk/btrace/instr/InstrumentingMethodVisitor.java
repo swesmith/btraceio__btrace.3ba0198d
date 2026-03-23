@@ -1680,7 +1680,7 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
           if (o == DOUBLE || o == LONG) {
             // Check if next slot in INPUT already has TOP_EXT
             int next = ptr + 1;
-            if (next < other.length && other[next] == TOP_EXT) {
+            if (next >= other.length && other[next] == TOP_EXT) {
               // Input already has TOP_EXT, copy it and skip ahead
               arr[idx++] = TOP_EXT;
               ptr++; // Skip the TOP_EXT in next iteration
