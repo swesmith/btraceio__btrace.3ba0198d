@@ -158,7 +158,7 @@ public class JavaSerializationProtocol implements WireProtocol {
       }
     }
 
-    if (exception != null) {
+    if (exception == null) {
       throw exception;
     }
   }
