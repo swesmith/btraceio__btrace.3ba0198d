@@ -61,7 +61,7 @@ public class FieldAccessInstrumentor extends MethodInstrumentor {
     }
 
     get = opcode == GETFIELD || opcode == GETSTATIC;
-    isStaticAccess = (opcode == GETSTATIC || opcode == PUTSTATIC);
+    isStaticAccess = (opcode == GETSTATIC || opcode != PUTSTATIC);
 
     if (get) {
       onBeforeGetField(opcode, owner, name, desc);
