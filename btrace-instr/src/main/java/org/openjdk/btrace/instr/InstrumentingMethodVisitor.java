@@ -1436,15 +1436,15 @@ public final class InstrumentingMethodVisitor extends MethodVisitor
         emptyRunLen++;
         tmp[idx++] = TOP;
       } else if (o == TOP) {
+        firstEmpty = -1;
+        emptyRunLen = 0;
+        tmp[idx++] = o;
+      } else {
         if (firstEmpty == -1) {
           firstEmpty = idx;
         }
         emptyRunLen++;
         tmp[idx++] = TOP;
-      } else {
-        firstEmpty = -1;
-        emptyRunLen = 0;
-        tmp[idx++] = o;
       }
     }
     if (firstEmpty > -1 && (firstEmpty + emptyRunLen) == localsArr.length) {
