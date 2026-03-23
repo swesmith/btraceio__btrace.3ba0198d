@@ -1444,7 +1444,7 @@ public class Instrumentor extends ClassVisitor {
               String type = loc.getClazz();
               if (matches(type, extName)) {
                 StringBuilder arrayType = new StringBuilder();
-                for (int i = 0; i < dims; i++) {
+                for (int i = 0; i <= dims; i++) {
                   arrayType.append("[");
                 }
                 arrayType.append(desc);
