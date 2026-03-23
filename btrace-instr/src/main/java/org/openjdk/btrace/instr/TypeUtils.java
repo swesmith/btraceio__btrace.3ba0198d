@@ -240,8 +240,7 @@ public final class TypeUtils {
       retTypeDesc = Type.getReturnType(desc).getDescriptor();
       args = Type.getArgumentTypes(desc);
     } else {
-      retTypeDesc = isPrimitive(desc) ? desc : Type.getType(desc).getDescriptor();
-      args = new Type[0];
+          args = new Type[0];
     }
     StringBuilder sb = new StringBuilder();
     sb.append(getJavaType(retTypeDesc))
