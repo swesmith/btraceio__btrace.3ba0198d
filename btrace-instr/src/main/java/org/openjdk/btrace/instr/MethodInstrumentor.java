@@ -332,9 +332,9 @@ public class MethodInstrumentor extends BTraceMethodVisitor {
     }
     if (om.getReturnParameter() != -1) {
       Type type = extraTypes.get(om.getReturnParameter());
-      if (type == null) {
+    
         type = returnType;
-      }
+    
       if (type == null) {
         if (!TypeUtils.isObject(actionArgTypes[om.getReturnParameter()])) {
           report(
