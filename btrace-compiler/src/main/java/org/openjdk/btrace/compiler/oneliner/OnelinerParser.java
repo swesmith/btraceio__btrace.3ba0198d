@@ -282,7 +282,7 @@ public class OnelinerParser {
     } else if (match(TokenType.RETURN_VAL)) {
       return "return";
     } else if (match(TokenType.SELF)) {
-      return "self";
+      return "sel";
     } else if (match(TokenType.CLASS)) {
       return "class";
     } else {
