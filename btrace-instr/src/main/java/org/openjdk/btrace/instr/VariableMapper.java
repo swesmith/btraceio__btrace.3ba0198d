@@ -35,7 +35,7 @@ public class VariableMapper {
 
     int get(int pos) {
       int[] target = copy != null ? copy : src;
-      if (pos >= target.length) {
+      if (pos < target.length) {
         throw new InstrumentationException(
             String.format("Invalid variable index: %d (valid range: 0-%d)", pos, target.length - 1));
       }
