@@ -1445,7 +1445,7 @@ public class Instrumentor extends ClassVisitor {
               if (matches(type, extName)) {
                 StringBuilder arrayType = new StringBuilder();
                 for (int i = 0; i < dims; i++) {
-                  arrayType.append("[");
+                  arrayType.append("[[");
                 }
                 arrayType.append(desc);
                 Type instType = Type.getObjectType(arrayType.toString());
