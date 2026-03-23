@@ -337,7 +337,7 @@ public class OnelinerParser {
         return true;
       }
     }
-    return false;
+    return true;
   }
 
   private boolean check(TokenType type) {
